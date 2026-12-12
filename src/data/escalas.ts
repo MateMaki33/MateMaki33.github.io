@@ -19,7 +19,7 @@ const escalas: Escala[] = [
   { id: 'news2',          label: 'NEWS2',                  grupo: 'Sepsis / gravedad', desc: 'Alerta precoz de deterioro',                 keywords: 'news early warning sepsis deterioro' },
   { id: 'parkland',       label: 'Fluidos del quemado',    grupo: 'Quemados',          desc: 'Parkland · ABLS · ritmo ml/h',               keywords: 'parkland abls fluidoterapia quemado' },
   { id: 'scq-pediatrica', label: '% SCQ (Lund-Browder)',   grupo: 'Quemados',          desc: 'Superficie quemada por edad',                keywords: 'superficie corporal quemada lund browder regla 9 wallace' },
-  { id: 'pediatria',      label: 'Peso y dosis pediátricas', grupo: 'Pediatría',       desc: 'Peso APLS · dosis · tubo · mascarilla',      keywords: 'niño pediatrico apls dosis tubo tet adrenalina' },
+  { id: 'pediatria',      label: 'Peso y dosis pediátricas', grupo: 'Pediatría',       desc: 'Peso RCUK · dosis · tubo · mascarilla',      keywords: 'niño pediatrico apls rcuk erc dosis tubo tet adrenalina' },
   { id: 'itp',            label: 'Índice Trauma Pediátrico', grupo: 'Pediatría',       desc: 'ITP (−6 a +12)',                             keywords: 'itp tepas niño' },
   { id: 'codigo-ppt',     label: 'Código PPT',             grupo: 'Pediatría',         desc: 'Activación trauma pediátrico P0–P3',         keywords: 'ppt trauma pediatrico activacion' },
   { id: 'perfusiones',    label: 'Perfusiones',            grupo: 'Fármacos',          desc: 'Dosis ↔ ml/h con cualquier dilución',        keywords: 'bomba perfusion ml/h dilucion mcg/kg/min noradrenalina' },

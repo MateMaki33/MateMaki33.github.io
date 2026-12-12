@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# documentos de consulta locales (no publicar)
+pedi_docs/

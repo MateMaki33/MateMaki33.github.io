@@ -174,7 +174,7 @@
             {
               "nombre": "Fentanilo",
               "presentacion": "150 mcg / 3 mL · 50 mcg = 1 mL",
-              "dosis": "1-2 mcg/kg (máx 50-100 mcg)",
+              "dosis": "IV 1-2 mcg/kg en 2-3 min (< 6 meses: 0,5-1 mcg/kg) · máx < 12 años 50 mcg, > 12 años 100 mcg (SEUP 2024)",
               "dilucion": "2 cc (100 mcg) + 8 cc SSF → 1 cc = 10 mcg",
               "uso": "Analgesia previa a la intubación"
             },
@@ -187,7 +187,7 @@
             {
               "nombre": "Ketamina",
               "presentacion": "500 mg / 10 mL",
-              "dosis": "1-2 mg/kg (máx 50 mg IV)",
+              "dosis": "IV 1-2 mg/kg (SEUP 2024) · máx 50 mg (pendiente de fuente citable) · precaución < 3 meses",
               "dilucion": "2 cc (100 mg) + 8 cc SSF → 1 cc = 10 mg",
               "uso": "Inductor (alternativa al etomidato)"
             },
@@ -212,20 +212,20 @@
             {
               "nombre": "Fentanilo",
               "presentacion": "150 mcg / 3 mL",
-              "dosis": "1-2 mcg/kg (máx 50-100 mcg)",
+              "dosis": "IV 1-2 mcg/kg (< 6 meses: 0,5-1) · IN 1,5-2 mcg/kg · máx < 12 años 50 mcg, > 12 años 100 mcg (SEUP 2024)",
               "dilucion": "2 cc (100 mcg) + 8 cc SSF → 1 cc = 10 mcg",
               "uso": "IV/IO e intranasal"
             },
             {
               "nombre": "Ketamina",
               "presentacion": "500 mg / 10 mL",
-              "dosis": "IV/IO 1-2 mg/kg (máx 50 mg) · Intranasal: 0,5-1 mg/kg analgesia, 1-2 mg/kg sedación",
+              "dosis": "IV/IO 1-2 mg/kg (SEUP 2024), máx 50 mg (pendiente de fuente citable) · IM 3-4 mg/kg (máx 5 mg/kg, 200 mg) · IN 5 mg/kg (SEUP 2024) · precaución < 3 meses",
               "dilucion": "2 cc (100 mg) + 8 cc SSF → 1 cc = 10 mg"
             },
             {
               "nombre": "Midazolam",
               "presentacion": "Vía intranasal",
-              "dosis": "0,1-0,5 mg/kg (máx 10 mg)",
+              "dosis": "Sedación IN 0,3-0,5 mg/kg (máx 10 mg; máx 1 ml por narina, 5 mg/ml) · Convulsión IN/bucal 0,3 mg/kg (máx 10 mg) (SEUP 2024-2025)",
               "uso": "Sedación intranasal"
             }
           ]

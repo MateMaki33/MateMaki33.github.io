@@ -1,23 +1,40 @@
 ---
 import bibliografiaData from "../collections/bibliografia.json";
 const referencias = bibliografiaData.Bibliografia;
+
+// Vancouver: el enlace se muestra en la propia referencia ("Disponible en: URL" o "doi: …").
+type Parte = { texto: string; href?: string };
+function partes(ref: string): Parte[] {
+  const re = /(https?:\/\/[^\s\]]+)|doi: (10\.\S+)/g;
+  const out: Parte[] = [];
+  let last = 0;
+  for (const m of ref.matchAll(re)) {
+    const i = m.index ?? 0;
+    if (i > last) out.push({ texto: ref.slice(last, i) });
+    if (m[1]) out.push({ texto: m[1], href: m[1] });
+    else out.push({ texto: `doi: ${m[2]}`, href: `https://doi.org/${m[2]}` });
+    last = i + m[0].length;
+  }
+  if (last < ref.length) out.push({ texto: ref.slice(last) });
+  return out;
+}
 ---
 
 <div class="container">
   <h2>Bibliografía</h2>
-  <div class="grid" style="gap: 1rem;">
-    {referencias.map((ref, index) => {
-      const urlMatch = ref.match(/https?:\/\/[^\s\]]+/);
-      const url = urlMatch ? urlMatch[0] : null;
-      const textoLimpio = url ? ref.replace(url, "").trim() : ref;
-
-      return (
-        <div class="card" style="padding: 1rem; font-size: 0.95rem;">
-          <p><strong>[{index + 1}]</strong> {url ? <a href={url} target="_blank" rel="noopener noreferrer">{textoLimpio}</a> : textoLimpio}</p>
-        </div>
-      );
-    })}
-  </div>
+  <p class="nota">Referencias en formato Vancouver. Cada enlace abre la fuente original.</p>
+  <ol class="grid" style="gap: 1rem;">
+    {referencias.map((ref, index) => (
+      <li class="card" style="padding: 1rem; font-size: 0.95rem;">
+        <p>
+          <strong>{index + 1}.</strong>{" "}
+          {partes(ref).map((p) =>
+            p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.texto}</a> : p.texto
+          )}
+        </p>
+      </li>
+    ))}
+  </ol>
 </div>
 
 <style scoped>
@@ -44,5 +61,18 @@ const referencias = bibliografiaData.Bibliografia;
   .card p {
     margin: 0;
     font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  ol.grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nota {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    opacity: 0.7;
   }
 </style>

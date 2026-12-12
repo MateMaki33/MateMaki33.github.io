@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { filaPorEdad } from '../../data/pediatria'
 
 /* ════════════════════════════════════════════════════════════════
    Cronómetro de PCR — soporte de tiempo y fármacos en reanimación.
@@ -71,19 +72,11 @@ const ageYears = ref<number | null>(null)
 const ageMonths = ref<number | null>(null)
 let eventSeq = 0
 
-// Peso estimado por edad (fórmulas APLS):
-//   <1 año:   (0,5 × meses) + 4
-//   1–5 años: (2 × años) + 8
-//   ≥6 años:  (3 × años) + 7
+// Peso estimado por edad: tabla RCUK 2025 (ERC 2025). Fila de edad inmediatamente inferior.
 const estimatedWeight = computed(() => {
+  if (ageYears.value === null && ageMonths.value === null) return null
   const totalMonths = (ageYears.value ?? 0) * 12 + (ageMonths.value ?? 0)
-  if (totalMonths <= 0) return null
-  const y = totalMonths / 12
-  let kg: number
-  if (totalMonths < 12) kg = 0.5 * totalMonths + 4
-  else if (y <= 5) kg = 2 * y + 8
-  else kg = 3 * y + 7
-  return Math.round(kg * 10) / 10
+  return filaPorEdad(totalMonths).kg
 })
 
 // ── Ticker reactivo ───────────────────────────────────────────────
@@ -142,16 +135,19 @@ const startedLabel = computed(() => startedAtClock.value ? fmtClock(startedAtClo
 // ── Dosis según población ─────────────────────────────────────────
 const w = computed(() => (pediatric.value && weightKg.value && weightKg.value > 0 ? weightKg.value : null))
 function adrenalinaDose() {
-  if (pediatric.value) return w.value ? `${round(0.01 * w.value, 2)} mg (10 mcg/kg)` : '10 mcg/kg'
+  if (pediatric.value) return w.value ? `${round(Math.min(0.01 * w.value, 1), 2)} mg (10 mcg/kg, máx 1 mg)` : '10 mcg/kg (máx 1 mg)'
   return '1 mg'
 }
 function amiodaronaDose(order: 1 | 2) {
-  if (pediatric.value) return w.value ? `${round(5 * w.value, 0)} mg (5 mg/kg)` : '5 mg/kg'
+  if (pediatric.value) {
+    const max = order === 1 ? 300 : 150
+    return w.value ? `${round(Math.min(5 * w.value, max), 0)} mg (5 mg/kg, máx ${max} mg)` : `5 mg/kg (máx ${max} mg)`
+  }
   return order === 1 ? '300 mg' : '150 mg'
 }
 const descargaHint = computed(() => {
   if (!pediatric.value) return null
-  return w.value ? `4 J/kg = ${round(4 * w.value, 0)} J` : '4 J/kg'
+  return w.value ? `4 J/kg = ${round(Math.min(4 * w.value, 150), 0)} J (sin superar la dosis de adulto)` : '4 J/kg (sin superar la dosis de adulto)'
 })
 function round(n: number, d: number) { return parseFloat(n.toFixed(d)).toString().replace('.', ',') }
 
