@@ -65,6 +65,8 @@ self.addEventListener('fetch', (event) => {
           const t = setTimeout(() => ctrl.abort(), 4000);
           const res = await fetch(request, { signal: ctrl.signal });
           clearTimeout(t);
+          // Si la web deja de estar publicada (404/5xx), seguir con la copia guardada
+          if (!res.ok) return (await fromCache(request)) || res;
           return res;
         } catch {
           return (await fromCache(request)) || (await caches.match('/404.html')) || Response.error();
