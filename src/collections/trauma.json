@@ -3,16 +3,20 @@
     "criterios_activacion": {
       "signos_vitales": [
         {
-          "parametro": "Tensión arterial sistólica",
-          "valor": "≤90mmHg"
+          "parametro": "TA sistólica",
+          "valor": "≤ 90 mmHg (< 110 mmHg en ≥ 65 años)"
+        },
+        {
+          "parametro": "Frecuencia cardiaca",
+          "valor": "FC > TAS (índice de shock ≥ 1)"
         },
         {
           "parametro": "Frecuencia respiratoria",
-          "valor": "≥29 ó <10 rpm"
+          "valor": "> 29 o < 10 rpm, o necesidad de soporte ventilatorio"
         },
         {
-          "parametro": "Escala de Coma de Glasgow",
-          "valor": "≤13"
+          "parametro": "Glasgow",
+          "valor": "≤ 13 (o motor < 6)"
         }
       ],
       "lesiones": [
@@ -40,39 +44,151 @@
         "Explosiones"
       ]
     },
-    "hospitales_activacion": ["Gregorio Marañon", "Doce de Octubre", "La Paz", "Clínico San Carlos", "Puerta de Hierro", "La Princesa", "Ramón y Cajal"]
-    
+    "hospitales_activacion": [
+      "Gregorio Marañon",
+      "Doce de Octubre",
+      "La Paz",
+      "Clínico San Carlos",
+      "Puerta de Hierro",
+      "La Princesa",
+      "Ramón y Cajal"
+    ]
   },
-
-  "valoracion_primaria":{
-    "paciente_incidente":
-        {
-            "edad": "Edad",
-            "sexo": "Sexo",
-            "tipo_incidente": ["Colisión", "Vuelco", "Caída", "Atropello", "Agresión", "Explosión", "Derrumbe", "Armas", "Terrorismo"]
-        },
-    "via_aerea": ["Via difícil", "IOT", "Dispositivo supraglótico", "VentiMask", "Gafas Nasales"],
-    "ventilación": ["Taquipnea","Espontanea", "Asistida"],
-    "circulatorio": 
-        {
-            "constantes": "FC y TA",
-            "signos":["Ingurgitación", "Pulsos periféricos", "Relleno capilar", "Frio", "Sudor", "Color"]
-        },
-    "neurologico": ["Glasgow", "Pupilas"],
-    "lesiones":{
-        "localizacion": "Localización",
-        "quemados": "Quemaduras",
-        "tipo_lesion": ["Amputación", "Herida", "Fractura", "Contusion"]
+  "valoracion_primaria": {
+    "paciente_incidente": {
+      "edad": "Edad",
+      "sexo": "Sexo",
+      "tipo_incidente": [
+        "Colisión",
+        "Vuelco",
+        "Caída",
+        "Atropello",
+        "Agresión",
+        "Explosión",
+        "Derrumbe",
+        "Armas",
+        "Terrorismo"
+      ]
     },
-    "farmacos_vias":{
-        "dispositivos": ["Faja pélvica", "Torniquetes", "Tablero", "Collarín", "Colchón de vacío", "Férulas"],
-        "vias": ["Periférica", "Intraosea"],
-        "Farmacos": ["Analgesia", "Sedación", "Relajantes", "Vasoactivos", "Hemostáticos"]
-
+    "via_aerea": [
+      "Via difícil",
+      "IOT",
+      "Dispositivo supraglótico",
+      "VentiMask",
+      "Gafas Nasales"
+    ],
+    "ventilación": [
+      "Taquipnea",
+      "Espontanea",
+      "Asistida"
+    ],
+    "circulatorio": {
+      "constantes": "FC y TA",
+      "signos": [
+        "Ingurgitación",
+        "Pulsos periféricos",
+        "Relleno capilar",
+        "Frio",
+        "Sudor",
+        "Color"
+      ]
     },
-    "protocolos_especificos": ["Cirugía", "Vía aerea difícil", "Hemorragia masiva"],
+    "neurologico": [
+      "Glasgow",
+      "Pupilas"
+    ],
+    "lesiones": {
+      "localizacion": "Localización",
+      "quemados": "Quemaduras",
+      "tipo_lesion": [
+        "Amputación",
+        "Herida",
+        "Fractura",
+        "Contusion"
+      ]
+    },
+    "farmacos_vias": {
+      "dispositivos": [
+        "Faja pélvica",
+        "Torniquetes",
+        "Tablero",
+        "Collarín",
+        "Colchón de vacío",
+        "Férulas"
+      ],
+      "vias": [
+        "Periférica",
+        "Intraosea"
+      ],
+      "Farmacos": [
+        "Analgesia",
+        "Sedación",
+        "Relajantes",
+        "Vasoactivos",
+        "Hemostáticos"
+      ]
+    },
+    "protocolos_especificos": [
+      "Cirugía",
+      "Vía aerea difícil",
+      "Hemorragia masiva"
+    ],
     "trauma_score": "Escala Trauma Score",
-    "indice_shock": "FC/TAS > 0.9 Transfundir"
-
-  }
+    "indice_shock": "Índice de shock (FC/TAS) ≥ 1: riesgo de transfusión masiva"
+  },
+  "manejo_inicial": [
+    {
+      "letra": "X",
+      "titulo": "Hemorragia exanguinante",
+      "items": [
+        "Presión directa, torniquete (anotar hora) y agentes hemostáticos",
+        "Faja pélvica si mecanismo compatible e inestabilidad"
+      ]
+    },
+    {
+      "letra": "A",
+      "titulo": "Vía aérea",
+      "items": [
+        "Apertura con restricción selectiva del movimiento cervical",
+        "IOT/SRI si GCS ≤ 8, vía aérea amenazada o hipoxemia refractaria"
+      ]
+    },
+    {
+      "letra": "B",
+      "titulo": "Ventilación",
+      "items": [
+        "SatO₂ 94–98 %",
+        "Neumotórax a tensión: descompresión (2.º EIC línea medioclavicular o 4.º–5.º EIC línea axilar media)",
+        "Neumotórax abierto: apósito valvulado"
+      ]
+    },
+    {
+      "letra": "C",
+      "titulo": "Circulación",
+      "items": [
+        "2 vías gruesas o IO",
+        "Hipotensión permisiva: TAS 80–90 mmHg sin TCE; TAS ≥ 110 mmHg si TCE grave",
+        "Ácido tranexámico 1 g IV en 10 min si < 3 h del trauma (+ 1 g en 8 h)",
+        "Limitar cristaloides: bolos de 250 ml; hemoderivados precoces si disponibles",
+        "Índice de shock ≥ 1 → alerta de hemorragia masiva"
+      ]
+    },
+    {
+      "letra": "D",
+      "titulo": "Neurológico",
+      "items": [
+        "GCS, pupilas y glucemia",
+        "TCE: evitar hipoxia, hipotensión e hipo/hipercapnia (EtCO₂ 35–40 mmHg)",
+        "Signos de herniación: hiperventilación breve (EtCO₂ 30–35) y suero hipertónico"
+      ]
+    },
+    {
+      "letra": "E",
+      "titulo": "Exposición / entorno",
+      "items": [
+        "Exploración completa y prevención activa de la hipotermia",
+        "Tríada letal: hipotermia · acidosis · coagulopatía"
+      ]
+    }
+  ]
 }

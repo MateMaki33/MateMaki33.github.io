@@ -1,10 +1,15 @@
 ---
 import codigos from '../data/codigos';
-import escalas from '../data/escalas';
+import escalas, { GRUPOS } from '../data/escalas';
+import { TOOLS } from '../data/tools';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/escalas') ? 'escalas' : TOOLS.some((t) => isActive(t.href)) ? 'tools' : '';
 ---
 
 <style>
-  nav {
+  .topnav {
     background: rgba(5, 16, 30, 0.92);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -18,6 +23,9 @@ import escalas from '../data/escalas';
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
+    gap: 1rem;
+    padding-top: env(safe-area-inset-top);
+    box-sizing: content-box;
   }
 
   /* ── Logo ── */
@@ -39,9 +47,65 @@ import escalas from '../data/escalas';
     color: var(--color-primary);
     text-shadow: 0 0 30px rgba(45, 156, 219, 0.8);
   }
+  .logo span { color: var(--color-text); text-shadow: none; }
+
+  /* ── Acciones (buscar · PCR · menú) ── */
+  .nav-actions {
+    order: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 38px;
+    padding: 0 0.75rem;
+    border-radius: 9px;
+    border: 1px solid rgba(45, 156, 219, 0.28);
+    background: rgba(45, 156, 219, 0.06);
+    color: rgba(228, 239, 248, 0.7);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .icon-btn:hover { border-color: var(--color-primary); color: #fff; background: rgba(45, 156, 219, 0.14); }
+  .search-kbd {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.05rem 0.3rem;
+    border-radius: 4px;
+    border: 1px solid rgba(45, 156, 219, 0.3);
+    color: rgba(228, 239, 248, 0.45);
+    letter-spacing: 0;
+  }
+  .pcr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 38px;
+    padding: 0 0.9rem;
+    border-radius: 9px;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+  .pcr-btn:hover { background: rgba(239, 68, 68, 0.25); color: #fff; border-color: #ef4444; }
 
   /* ── Main list ── */
   .nav-list {
+    order: 2;
+    margin-left: auto !important;
+    margin-right: 0.5rem !important;
     list-style: none;
     display: flex;
     align-items: center;
@@ -92,9 +156,12 @@ import escalas from '../data/escalas';
 
   .nav-list > li > a:hover,
   .nav-btn:hover,
+  .nav-btn.current,
   .dropdown.open > .nav-btn {
     color: var(--color-subtitle);
   }
+  .nav-list > li { padding-left: 0; margin-top: 0; }
+  .nav-list li::before { display: none; }
 
   .nav-list > li > a:hover::after,
   .nav-btn:hover::after,
@@ -163,10 +230,44 @@ import escalas from '../data/escalas';
     transition: color 0.15s ease, background 0.15s ease;
   }
 
-  .submenu li a:hover {
+  .submenu li a:hover,
+  .submenu li a[aria-current='page'] {
     color: var(--color-subtitle);
     background: rgba(45, 156, 219, 0.1);
   }
+  .submenu li { padding-left: 0; margin-top: 0; }
+  .submenu a { display: flex !important; align-items: center; gap: 0.55rem; }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot, var(--color-primary));
+    flex-shrink: 0;
+  }
+  .submenu--wide {
+    min-width: 440px;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    padding: 0.6rem 0.4rem;
+    right: -6rem;
+    left: auto;
+  }
+  .dropdown.open .submenu--wide { display: grid; }
+  .sub-group { padding: 0 0 0.35rem; }
+  .sub-group ul { list-style: none; margin: 0; padding: 0; }
+  .sub-group-title {
+    display: block;
+    padding: 0.35rem 1.25rem 0.15rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #a78bfa;
+  }
+
+  /* ── Barra inferior (móvil) ── */
+  .bottombar { display: none; }
 
   /* ── Hamburger button ── */
   .menu-btn {
@@ -214,6 +315,58 @@ import escalas from '../data/escalas';
     .menu-btn {
       display: flex;
     }
+    .topnav { padding-inline: 1rem; }
+    .pcr-btn, .search-label, .search-kbd { display: none; }
+    .icon-btn { width: 40px; justify-content: center; padding: 0; }
+    .submenu--wide { display: flex; min-width: 0; padding: 0.25rem 0 0.5rem 1rem; }
+    .sub-group-title { padding-left: 0.5rem; }
+
+    .bottombar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-nav);
+      height: calc(var(--bottom-bar) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(5, 16, 30, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(45, 156, 219, 0.2);
+    }
+    .bb-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      border: none;
+      background: none;
+      color: rgba(228, 239, 248, 0.55);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bb-item svg { width: 22px; height: 22px; }
+    .bb-item.on { color: var(--color-subtitle); }
+    .bb-pcr { color: #f87171; }
+    .bb-pcr svg {
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      margin-top: -16px;
+      border-radius: 50%;
+      background: #b91c1c;
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(5, 16, 30, 0.96), 0 4px 18px rgba(239, 68, 68, 0.5);
+    }
+    .bb-pcr.on { color: #fca5a5; }
 
     .nav-list {
       position: fixed;
@@ -325,51 +478,98 @@ import escalas from '../data/escalas';
   }
 </style>
 
-<nav>
-  <a href="/" class="logo">MadRescue112</a>
+<nav class="topnav">
+  <a href="/" class="logo" aria-label="MadRescue112 · inicio">MadRescue<span>112</span></a>
 
-  <button class="menu-btn" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="nav-actions">
+    <button class="icon-btn search-trigger" type="button" aria-label="Buscar (Ctrl+K)" data-open-search>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="search-label">Buscar</span>
+      <kbd class="search-kbd">Ctrl K</kbd>
+    </button>
+    <a href="/pcr" class="pcr-btn" aria-label="Cronómetro PCR">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      PCR
+    </a>
+    <button class="menu-btn" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
 
   <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
-  <ul class="nav-list" id="main-menu" role="menubar">
-    <li class="mobile-close-item" role="none">
+  <ul class="nav-list" id="main-menu">
+    <li class="mobile-close-item">
       <button class="mobile-close-btn" id="mobile-close" aria-label="Cerrar menú">
         <span class="mobile-close-icon">✕</span> Cerrar menú
       </button>
     </li>
 
-    <li class="dropdown" role="none">
-      <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+    <li class="dropdown">
+      <button class="nav-btn" class:list={[{ current: section === 'codigos' }]} aria-haspopup="true" aria-expanded="false">
         Códigos <i class="chevron" aria-hidden="true">▾</i>
       </button>
-      <ul class="submenu" role="menu">
-        {codigos.map(({ id, label }) => (
-          <li role="none"><a href={`/codigos/${id}`} role="menuitem">{label}</a></li>
+      <ul class="submenu">
+        {codigos.map(({ id, label, accent }) => (
+          <li><a href={`/codigos/${id}`} style={`--dot:${accent}`} aria-current={isActive(`/codigos/${id}`) ? 'page' : undefined}><span class="dot" aria-hidden="true"></span>{label}</a></li>
         ))}
       </ul>
     </li>
 
-    <li class="dropdown" role="none">
-      <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
-        Escalas <i class="chevron" aria-hidden="true">▾</i>
+    <li class="dropdown">
+      <button class="nav-btn" class:list={[{ current: section === 'escalas' }]} aria-haspopup="true" aria-expanded="false">
+        Calculadoras <i class="chevron" aria-hidden="true">▾</i>
       </button>
-      <ul class="submenu" role="menu">
-        {escalas.map(({ id, label }) => (
-          <li role="none"><a href={`/escalas/${id}`} role="menuitem">{label}</a></li>
+      <ul class="submenu submenu--wide">
+        {GRUPOS.map((g) => (
+          <li class="sub-group">
+            <span class="sub-group-title">{g}</span>
+            <ul>
+              {escalas.filter((e) => e.grupo === g).map(({ id, label }) => (
+                <li><a href={`/escalas/${id}`} aria-current={isActive(`/escalas/${id}`) ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </li>
         ))}
       </ul>
     </li>
 
-    <li role="none"><a href="/farmacos" role="menuitem">Fármacos</a></li>
-    <li role="none"><a href="/ventilacion" role="menuitem">Ventilación</a></li>
-    <li role="none"><a href="/triaje" role="menuitem">Triaje</a></li>
-    <li role="none"><a href="/bibliografia" role="menuitem">Bibliografía</a></li>
+    <li class="dropdown">
+      <button class="nav-btn" class:list={[{ current: section === 'tools' }]} aria-haspopup="true" aria-expanded="false">
+        Herramientas <i class="chevron" aria-hidden="true">▾</i>
+      </button>
+      <ul class="submenu">
+        {TOOLS.map(({ href, label }) => (
+          <li><a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </li>
   </ul>
+</nav>
+
+<nav class="bottombar" aria-label="Accesos rápidos">
+  <a href="/" class:list={['bb-item', { on: path === '/' }]}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>
+    Inicio
+  </a>
+  <a href="/#codigos" class:list={['bb-item', { on: section === 'codigos' }]}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Códigos
+  </a>
+  <a href="/pcr" class:list={['bb-item', 'bb-pcr', { on: path === '/pcr' }]}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    PCR
+  </a>
+  <a href="/#calculadoras" class:list={['bb-item', { on: section === 'escalas' }]}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>
+    Calcular
+  </a>
+  <button type="button" class="bb-item" data-open-search>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    Buscar
+  </button>
 </nav>
 
 <script>
@@ -459,6 +659,13 @@ import escalas from '../data/escalas';
 
     mobileClose?.addEventListener('click', closeMobileMenu);
     cleanups.push(() => mobileClose?.removeEventListener('click', closeMobileMenu));
+
+    // Abrir buscador global
+    document.querySelectorAll<HTMLElement>('[data-open-search]').forEach((el) => {
+      const h = () => { closeMobileMenu(); window.dispatchEvent(new Event('mr:search')); };
+      el.addEventListener('click', h);
+      cleanups.push(() => el.removeEventListener('click', h));
+    });
 
     // Close sidebar when a nav link is clicked (mobile)
     navList?.querySelectorAll('a').forEach(link => {

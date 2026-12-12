@@ -1,6 +1,7 @@
 ---
 import codigos from '../data/codigos';
-import escalas from '../data/escalas';
+import escalas, { GRUPOS } from '../data/escalas';
+import { TOOLS } from '../data/tools';
 import CommandSearch from './CommandSearch.vue';
 
 // Inline line-icons (stroke = currentColor) keyed by codigo.icon
@@ -15,31 +16,44 @@ const ICONS: Record<string, string> = {
   users:   '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   cross:   '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
 };
-
-const tools = [
-  { href: '/pcr',         label: 'Cronómetro PCR', tag: 'Reanimación', icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
-  { href: '/farmacos',    label: 'Fármacos',     tag: 'Vademécum', icon: 'M10 2v4M14 2v4M9 6h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM7 12h10' },
-  { href: '/triaje',      label: 'Triaje START', tag: 'Clasificación', icon: 'M4 4h16M4 4v16M8 8h12M8 13h12M8 18h12' },
-  { href: '/ventilacion', label: 'Ventilación',  tag: 'Parámetros', icon: 'M3 12h4l2 6 4-14 2 8h6' },
-  { href: '/bibliografia',label: 'Bibliografía', tag: 'Fuentes', icon: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h12' },
-];
 ---
 
 <div class="container dashboard">
   <header class="dash-hero">
-    <div class="dash-eyebrow">MadRescue · 112 CAM</div>
+    <div class="dash-eyebrow">MadRescue · 112</div>
     <h1>Centro de Control</h1>
-    <p class="dash-tagline">Consulta rápida prehospitalaria — códigos, escalas y fármacos en un toque</p>
+    <p class="dash-tagline">Códigos, calculadoras, fármacos y PCR · funciona sin conexión</p>
   </header>
 
-  <CommandSearch client:load />
+  <div class="dash-search" data-inline-search>
+    <CommandSearch client:load />
+  </div>
+
+  <a href="/pcr" class="pcr-hero">
+    <span class="pcr-hero-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    </span>
+    <span class="pcr-hero-text">
+      <span class="pcr-hero-title">Cronómetro de PCR</span>
+      <span class="pcr-hero-sub">Ciclos de 2 min · adrenalina · descargas · acta</span>
+    </span>
+    <span class="pcr-hero-go" aria-hidden="true">→</span>
+  </a>
+
+  <!-- Recientes (se rellena en cliente desde localStorage) -->
+  <section class="section dash-section recent" id="recientes" hidden>
+    <div class="section-head" style="--accent:#fbbf24">
+      <span class="eyebrow">Continuar</span>
+      <h2>Usado recientemente</h2>
+    </div>
+    <div class="recent-list" id="recent-list"></div>
+  </section>
 
   <!-- ═══ CÓDIGOS ═══ -->
-  <section class="section dash-section">
+  <section class="section dash-section" id="codigos">
     <div class="section-head">
       <span class="eyebrow">Activación</span>
       <h2>Códigos clínicos</h2>
-      <p class="section-note">Protocolos de activación 112 CAM. Cada código incluye sus escalas y fármacos asociados.</p>
     </div>
 
     <div class="codigo-grid">
@@ -57,44 +71,76 @@ const tools = [
     </div>
   </section>
 
-  <!-- ═══ ESCALAS Y CALCULADORAS ═══ -->
-  <section class="section dash-section">
+  <!-- ═══ CALCULADORAS ═══ -->
+  <section class="section dash-section" id="calculadoras">
     <div class="section-head" style="--accent:#a78bfa">
       <span class="eyebrow">Cálculo</span>
-      <h2>Escalas y calculadoras</h2>
-      <p class="section-note">Puntuaciones de gravedad y fórmulas de uso frecuente.</p>
+      <h2>Calculadoras y escalas</h2>
     </div>
 
-    <div class="escala-grid">
-      {escalas.map(({ id, label }) => (
-        <a class="escala-chip" href={`/escalas/${id}`}>
-          <span class="escala-dot" aria-hidden="true"></span>
-          {label}
-        </a>
+    <div class="calc-groups">
+      {GRUPOS.map((g) => (
+        <div class="calc-group">
+          <h3 class="calc-group-title">{g}</h3>
+          <div class="escala-grid">
+            {escalas.filter((e) => e.grupo === g).map(({ id, label, desc }) => (
+              <a class="escala-chip" href={`/escalas/${id}`}>
+                <span class="escala-dot" aria-hidden="true"></span>
+                <span class="escala-text">
+                  <span class="escala-label">{label}</span>
+                  <span class="escala-desc">{desc}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   </section>
 
   <!-- ═══ HERRAMIENTAS ═══ -->
-  <section class="section dash-section">
+  <section class="section dash-section" id="herramientas">
     <div class="section-head" style="--accent:#34d399">
       <span class="eyebrow">Herramientas</span>
       <h2>Consulta y soporte</h2>
     </div>
 
     <div class="tool-grid">
-      {tools.map(({ href, label, tag, icon }) => (
+      {TOOLS.filter((t) => t.href !== '/pcr').map(({ href, label, tag, icon, desc }) => (
         <a class="tool-card" href={href}>
           <span class="tool-ico" set:html={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg>`} />
           <span class="tool-text">
             <span class="tool-tag">{tag}</span>
             <span class="tool-label">{label}</span>
+            <span class="tool-desc">{desc}</span>
           </span>
         </a>
       ))}
     </div>
   </section>
 </div>
+
+<script>
+  function renderRecent() {
+    const box = document.getElementById('recientes');
+    const list = document.getElementById('recent-list');
+    if (!box || !list) return;
+    let items: { p: string; t: string }[] = [];
+    try { items = JSON.parse(localStorage.getItem('mr-recent-v1') || '[]'); } catch { /* */ }
+    if (!items.length) return;
+    list.replaceChildren(
+      ...items.slice(0, 6).map(({ p, t }) => {
+        const a = document.createElement('a');
+        a.href = p;
+        a.className = 'recent-chip';
+        a.textContent = t;
+        return a;
+      }),
+    );
+    box.hidden = false;
+  }
+  document.addEventListener('astro:page-load', renderRecent);
+</script>
 
 <style>
   .dashboard {
@@ -315,4 +361,66 @@ const tools = [
     letter-spacing: 0.03em;
     color: var(--color-text);
   }
+
+  /* ── Búsqueda + PCR ── */
+  .dash-search { width: 100%; display: flex; justify-content: center; }
+  .pcr-hero {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: linear-gradient(110deg, rgba(239, 68, 68, 0.16), rgba(239, 68, 68, 0.04) 60%), var(--color-card-bg);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .pcr-hero:hover { transform: translateY(-2px); border-color: #ef4444; box-shadow: var(--shadow-card), 0 0 28px rgba(239, 68, 68, 0.25); }
+  .pcr-hero-ico {
+    width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: 50%; background: #b91c1c; color: #fff;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18);
+    animation: beat 1.6s ease-in-out infinite;
+  }
+  .pcr-hero-ico svg { width: 24px; height: 24px; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.08); } 24% { transform: scale(1); } }
+  .pcr-hero-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .pcr-hero-title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
+  .pcr-hero-sub { font-size: 0.8rem; color: rgba(252, 165, 165, 0.8); }
+  .pcr-hero-go { font-family: var(--font-mono); color: #fca5a5; font-size: 1.2rem; }
+
+  /* ── Recientes ── */
+  .recent[hidden] { display: none; }
+  .recent-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .recent-list :global(.recent-chip) {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    background: rgba(251, 191, 36, 0.06);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+  }
+  .recent-list :global(.recent-chip:hover) { border-color: #fbbf24; color: #fff; }
+
+  /* ── Calculadoras agrupadas ── */
+  .calc-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem 1.25rem; width: 100%; }
+  .calc-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .calc-group-title {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(167, 139, 250, 0.85);
+  }
+  .calc-group .escala-grid { grid-template-columns: 1fr; gap: 0.4rem; }
+  .escala-text { display: flex; flex-direction: column; min-width: 0; }
+  .escala-desc { font-family: var(--font-family); font-weight: 400; font-size: 0.74rem; color: rgba(228, 239, 248, 0.5); letter-spacing: 0; }
+  .tool-desc { font-size: 0.74rem; color: rgba(228, 239, 248, 0.5); }
 </style>

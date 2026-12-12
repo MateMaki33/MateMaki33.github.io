@@ -31,10 +31,12 @@
       "Quemaduras en pacientes con sospecha de maltrato"
     ],
     "Formula_de_Parkland": {
-      "Formula": "4ml x % SCQ x Kg del paciente",
+      "Formula": "Parkland: 4 ml × kg × % SCQ · ABLS: 2 ml (adulto) · 3 ml (niño) · 4 ml (eléctrica) × kg × % SCQ",
       "Administracion": [
-        "El 50% del volumen total calculado se administra en las primeras 8 horas desde el momento de la quemadura",
-        "El 50% restante se administra en las siguientes 16 horas"
+        "50 % del volumen en las primeras 8 h desde la quemadura (no desde la llegada)",
+        "50 % restante en las 16 h siguientes",
+        "Ringer lactato templado. Ajustar por diuresis: 0,5 ml/kg/h adulto · 1 ml/kg/h niño < 30 kg · 1–1,5 ml/kg/h eléctrica",
+        "Sin SCQ calculada (ABLS prehospitalario): ≤ 5 años 125 ml/h · 6–13 años 250 ml/h · ≥ 14 años 500 ml/h"
       ]
     },
     "Criterios_de_gravedad": {
@@ -44,25 +46,25 @@
           "nombre": "Quemadura Menor",
           "color": "success",
           "criterios": [
-            "≤15% SCQ de 1.º o 2.º grado en adultos",
-            "≤10% SCQ de 1.º o 2.º grado en niños",
-            "≤2% SCQ de 3.er grado en niños o adultos (sin afectar ojos, orejas, cara o genitales)"
+            "≤ 15 % SCQ de 2.º grado en adultos (≤ 10 % en < 10 o > 40 años)",
+            "≤ 10 % SCQ de 2.º grado en niños",
+            "≤ 2 % SCQ de 3.er grado sin afectar ojos, orejas, cara, manos, pies o periné"
           ]
         },
         {
           "nombre": "Quemadura Moderada",
           "color": "orange",
           "criterios": [
-            "15-25% SCQ de 2.º grado en adultos",
-            "10-20% SCQ de 2.º grado en niños",
-            "2-10% SCQ de 3.er grado en niños o adultos (sin afectar ojos, orejas, cara o genitales)"
+            "15–25 % SCQ de 2.º grado en adultos (10–20 % en < 10 o > 40 años)",
+            "10–20 % SCQ de 2.º grado en niños",
+            "2–10 % SCQ de 3.er grado sin afectar zonas especiales"
           ]
         },
         {
           "nombre": "Quemadura Mayor",
           "color": "critical",
           "criterios": [
-            ">25% SCQ de 3.er grado en adulto",
+            "> 25 % SCQ de 2.º grado en adultos (> 20 % en < 10 o > 40 años)",
             ">20% SCQ de 2.º grado en niños",
             ">10% SCQ de 3.er grado en niños o adultos",
             "2.º y 3.er grado en ojos, oídos, orejas, cara, manos, pies, articulaciones principales, periné y genitales",
@@ -74,6 +76,15 @@
           ]
         }
       ]
-    }
+    },
+    "Manejo_inicial": [
+      "Detener el proceso: retirar ropa y joyas; quemadura química: irrigación abundante",
+      "Enfriar con agua templada (15–25 °C) 20 min en las primeras 3 h si SCQ pequeña; evitar hipotermia en grandes quemados",
+      "Vía aérea: sospecha de inhalación (quemadura facial, vibrisas, esputo carbonáceo, estridor, ronquera) → IOT precoz",
+      "Intoxicación por humo: O₂ al 100 %; si sospecha de cianuro (lactato > 8, inconsciente, shock) → hidroxocobalamina 5 g IV en 15 min",
+      "Cubrir con apósitos limpios o film transparente; no aplicar pomadas antes de valoración",
+      "Analgesia precoz (fentanilo, ketamina) y vía venosa en piel sana",
+      "Quemadura circunferencial de tórax/extremidades: vigilar síndrome compartimental"
+    ]
   }
 }

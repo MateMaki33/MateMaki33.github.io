@@ -11,11 +11,9 @@
     * **Código Infarto**: Protocolos de actuación en síndrome coronario agudo.
     * **Sepsis**: Identificación temprana y manejo inicial.
     * **Trauma**: Pautas de atención al paciente politraumatizado.
-* **Calculadoras Sanitarias**: Herramientas interactivas para una toma de decisiones ágil:
-    * **Sistema START (Triaje)**: Evalúa rápidamente a múltiples víctimas en catástrofes.
-    * **Madrid Direct**: Calculadora específica para parámetros relevantes en la Comunidad de Madrid.
-    * **Parkland**: Calcula el volumen de fluidos para la reanimación en pacientes quemados.
-    * ¡Y muchas más por venir!
+* **Calculadoras**: Glasgow (GCS-P), Madrid-DIRECT, NEWS2, qSOFA, RTS, índice de shock, fluidos del quemado, % SCQ Lund-Browder, peso y dosis pediátricas, ITP, código PPT y perfusiones (dosis ↔ ml/h).
+* **Cronómetro PCR** con dosis pediátricas por peso, **triaje START** con recuento de víctimas y **vademécum**.
+* **Funciona sin conexión** e instalable en el móvil.
 * **Interfaz Intuitiva**: Diseño limpio y enfocado en la usabilidad para acceder a la información de forma eficiente.
 * **Tecnología Moderna**: Construida con **Astro** para un rendimiento ultrarrápido y **Vue.js** para componentes interactivos y dinámicos.
 
@@ -30,10 +28,12 @@
 * **Recursos Gratuitos**: Iconos, fuentes y elementos gráficos obtenidos de librerías de acceso libre para embellecer la interfaz y mejorar la experiencia de usuario.
 
 ---
-## 🔧 Añadir nuevas secciones
+## 🔧 Estructura y cómo añadir contenido
 
-Para que un nuevo protocolo aparezca en la pantalla de inicio, agrega un objeto `{ path, label }` en el archivo `src/data/sections.ts`. Este archivo centraliza los enlaces mostrados en el componente de bienvenida.
-
+* **Códigos**: `src/data/codigos.ts` (portada y menú) + datos en `src/collections/*.json` + página en `src/components/*Component.astro` (secciones plegables con `ui/Acc.astro`).
+* **Calculadoras**: registrar en `src/data/escalas.ts` (grupo, descripción, palabras clave), crear el componente en `src/components/calculators/` usando los bloques de `src/components/calc/` (`CalcShell`, `OptionGroup`, `CheckTile`, `NumField`, `ResultPanel`) y añadir la línea en `src/pages/escalas/[id].astro`.
+* **Herramientas**: `src/data/tools.ts`.
+* **Offline**: `integrations/offline.mjs` genera `sw.js` en cada build con todas las páginas precacheadas. Instalable como app (manifest en `public/`).
 
 ## 👨‍💻 Autor
 

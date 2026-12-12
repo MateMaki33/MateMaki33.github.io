@@ -1,122 +1,112 @@
 <template>
-  <div v-if="standalone" class="calc-page">
-    <h1>Índice de Trauma Pediátrico (ITP)</h1>
-    <p class="calc-hint">
-      Referencia — suma las puntuaciones de las 6 categorías (rango −6 a +12). El cálculo lo
-      realiza el clínico.
-    </p>
+  <CalcShell
+    title="Índice de Trauma Pediátrico"
+    subtitle="ITP (Tepas). Seis parámetros, rango −6 a +12."
+    tag="Trauma pediátrico"
+    trigger-label="Índice Trauma Pediátrico (ITP)"
+    :standalone="standalone"
+    @reset="reset"
+  >
+    <OptionGroup
+      v-for="p in parametros"
+      :key="p.key"
+      v-model="scores[p.key]"
+      :label="p.label"
+      :options="p.opciones"
+      :badge="scores[p.key] !== null ? fmt(scores[p.key]!) : null"
+      signed
+    />
 
-    <div v-for="item in parametros" :key="item.key" class="param-ref">
-      <span class="param-label">{{ item.label }}</span>
+    <template #result>
+      <ResultPanel
+        :value="complete ? fmt(total) : null"
+        label="ITP"
+        :interpretation="interp.label"
+        :detail="interp.detail"
+        :severity="interp.sev"
+      />
+    </template>
+
+    <template #info>
+      <h3>Interpretación</h3>
       <ul>
-        <li v-for="opt in item.opciones" :key="opt.valor">
-          {{ opt.texto }} — {{ opt.valor > 0 ? '+' + opt.valor : opt.valor }}
-        </li>
+        <li>&gt; 8: lesión leve · buen pronóstico</li>
+        <li>≤ 8: trauma potencialmente grave → hospital con trauma pediátrico</li>
+        <li>0–5: mortalidad elevada · &lt; 0: muy elevada</li>
       </ul>
-    </div>
-
-    <p class="calc-hint">ITP ≤ 8 → elevada mortalidad; valorar traslado a centro de trauma pediátrico.</p>
-  </div>
-
-  <div v-else class="calc-wrapper">
-    <button class="btn-glow" @click="openModal">Índice Trauma Pediátrico</button>
-
-    <dialog ref="modal">
-      <h2>Índice de Trauma Pediátrico (ITP)</h2>
-      <p class="calc-hint">
-        Referencia — suma las puntuaciones de las 6 categorías (rango −6 a +12). El cálculo lo
-        realiza el clínico.
-      </p>
-
-      <div v-for="item in parametros" :key="item.key" class="param-ref">
-        <span class="param-label">{{ item.label }}</span>
-        <ul>
-          <li v-for="opt in item.opciones" :key="opt.valor">
-            {{ opt.texto }} — {{ opt.valor > 0 ? '+' + opt.valor : opt.valor }}
-          </li>
-        </ul>
-      </div>
-
-      <p class="calc-hint">ITP ≤ 8 → elevada mortalidad; valorar traslado a centro de trauma pediátrico.</p>
-
-      <button class="btn-glow" type="button" @click="closeModal">Cerrar</button>
-    </dialog>
-  </div>
+    </template>
+  </CalcShell>
 </template>
 
-<script setup>
-import { ref } from 'vue';
+<script setup lang="ts">
+import { computed, reactive } from 'vue';
+import CalcShell from '../calc/CalcShell.vue';
+import OptionGroup from '../calc/OptionGroup.vue';
+import ResultPanel from '../calc/ResultPanel.vue';
 
-defineProps({
-  standalone: { type: Boolean, default: false },
+defineProps<{ standalone?: boolean }>();
+
+type Key = 'peso' | 'via' | 'pulsos' | 'conciencia' | 'fracturas' | 'heridas';
+const o = (points: number, label: string, sub?: string) => ({
+  value: points,
+  points,
+  label,
+  sub,
+  tone: (points === 2 ? 'ok' : points === 1 ? 'warn' : 'bad') as 'ok' | 'warn' | 'bad',
 });
 
-const modal = ref(null);
-
-const parametros = [
+const parametros: { key: Key; label: string; opciones: ReturnType<typeof o>[] }[] = [
+  { key: 'peso', label: 'Peso', opciones: [o(2, '> 20 kg'), o(1, '10–20 kg'), o(-1, '< 10 kg')] },
   {
-    key: 'peso', label: 'Peso',
+    key: 'via',
+    label: 'Vía aérea',
+    opciones: [o(2, 'Normal'), o(1, 'Sostenible', 'Cánula, O₂, maniobras'), o(-1, 'Insostenible', 'IOT, cricotomía')],
+  },
+  {
+    key: 'pulsos',
+    label: 'Pulsos / TAS',
     opciones: [
-      { valor: 2, texto: '>20 kg' },
-      { valor: 1, texto: '10-20 kg' },
-      { valor: -1, texto: '<10 kg' },
+      o(2, 'Pulso radial palpable', 'TAS > 90 mmHg'),
+      o(1, 'Solo pulso femoral', 'TAS 50–90 mmHg'),
+      o(-1, 'Sin pulsos palpables', 'TAS < 50 mmHg'),
     ],
   },
   {
-    key: 'via', label: 'Vía aérea',
-    opciones: [
-      { valor: 2, texto: 'Normal' },
-      { valor: 1, texto: 'Sostenible · intervención elemental' },
-      { valor: -1, texto: 'Insostenible · intervención avanzada' },
-    ],
+    key: 'conciencia',
+    label: 'Sistema nervioso central',
+    opciones: [o(2, 'Alerta'), o(1, 'Obnubilado', 'Pérdida transitoria de consciencia'), o(-1, 'Coma', 'Descerebración / decorticación')],
   },
+  { key: 'fracturas', label: 'Fracturas', opciones: [o(2, 'No'), o(1, 'Única y cerrada'), o(-1, 'Múltiples y/o abiertas')] },
   {
-    key: 'pulsos', label: 'Pulsos / TAS',
-    opciones: [
-      { valor: 2, texto: 'PC+ / PP+ (TAS >90)' },
-      { valor: 1, texto: 'PC+ / PP– (TAS 50-90)' },
-      { valor: -1, texto: 'PC– / PP– (TAS <50)' },
-    ],
-  },
-  {
-    key: 'conciencia', label: 'Conciencia',
-    opciones: [
-      { valor: 2, texto: 'Alerta' },
-      { valor: 1, texto: 'Obnubilado / pérdida transitoria' },
-      { valor: -1, texto: 'Coma' },
-    ],
-  },
-  {
-    key: 'fracturas', label: 'Fracturas',
-    opciones: [
-      { valor: 2, texto: 'No' },
-      { valor: 1, texto: 'Única y cerrada' },
-      { valor: -1, texto: 'Múltiples y/o abiertas' },
-    ],
-  },
-  {
-    key: 'heridas', label: 'Heridas',
-    opciones: [
-      { valor: 2, texto: 'No' },
-      { valor: 1, texto: 'Menores' },
-      { valor: -1, texto: 'Mayores o penetrantes' },
-    ],
+    key: 'heridas',
+    label: 'Heridas',
+    opciones: [o(2, 'No'), o(1, 'Menores', 'Contusión, abrasión, < 7 cm'), o(-1, 'Mayores o penetrantes')],
   },
 ];
 
-const openModal = () => modal.value?.showModal();
-const closeModal = () => modal.value?.close();
-</script>
+const init = (): Record<Key, number | null> => ({
+  peso: null, via: null, pulsos: null, conciencia: null, fracturas: null, heridas: null,
+});
+const scores = reactive(init());
 
-<style scoped>
-.param-ref { margin-bottom: 0.75rem; }
-.param-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-subtitle);
+const fmt = (n: number) => (n > 0 ? `+${n}` : String(n));
+const complete = computed(() => Object.values(scores).every((v) => v !== null));
+const total = computed(() => Object.values(scores).reduce<number>((a, b) => a + (b ?? 0), 0));
+
+const interp = computed(() => {
+  if (!complete.value) {
+    const n = Object.values(scores).filter((v) => v !== null).length;
+    return { label: `Faltan ${6 - n} parámetros`, detail: '', sev: 'neutral' as const };
+  }
+  const t = total.value;
+  if (t > 8) return { label: 'Lesión leve', detail: 'Buen pronóstico', sev: 'mild' as const };
+  if (t >= 6) return { label: 'Potencialmente grave', detail: 'Traslado a centro de trauma pediátrico', sev: 'moderate' as const };
+  if (t >= 0) return { label: 'Lesión grave', detail: 'Mortalidad elevada · centro de trauma pediátrico', sev: 'severe' as const };
+  return { label: 'Crítico', detail: 'Mortalidad muy elevada', sev: 'severe' as const };
+});
+
+
+function reset() {
+  Object.assign(scores, init());
 }
-.calc-page { max-width: 640px; margin: 0 auto; }
-</style>
+</script>

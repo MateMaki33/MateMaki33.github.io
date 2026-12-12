@@ -1,119 +1,109 @@
 <template>
-  <div v-if="standalone" class="calc-page">
-    <h1>Trauma SCORE Revisado (RTS)</h1>
-    <p class="calc-hint">
-      RTS = 0,9368 × puntos Glasgow + 0,7326 × puntos TAS + 0,2908 × puntos FR. Referencia — el
-      clínico aplica la fórmula.
-    </p>
-
-    <div class="rts-block">
-      <h3>Glasgow</h3>
-      <ul>
-        <li>13-15 — 4 puntos</li>
-        <li>9-12 — 3 puntos</li>
-        <li>6-8 — 2 puntos</li>
-        <li>4-5 — 1 punto</li>
-        <li>3 — 0 puntos</li>
-      </ul>
+  <CalcShell
+    title="Trauma Score revisado (RTS)"
+    subtitle="Champion 1989. Calcula el RTS ponderado y el T-RTS de triaje."
+    tag="Trauma"
+    trigger-label="Trauma Score (RTS)"
+    :standalone="standalone"
+    @reset="reset"
+  >
+    <div class="grid3">
+      <NumField v-model="gcs" label="Glasgow" :min="3" :max="15" :badge="cGcs" :presets="[15, 13, 9, 6, 3]" />
+      <NumField v-model="tas" label="TA sistólica" unit="mmHg" :min="0" :max="300" :step="5" :badge="cTas" />
+      <NumField v-model="fr" label="Frec. respiratoria" unit="rpm" :min="0" :max="70" :badge="cFr" />
     </div>
 
-    <div class="rts-block">
-      <h3>Tensión sistólica (mmHg)</h3>
+    <template #result>
+      <ResultPanel
+        :value="complete ? rts.toFixed(2).replace('.', ',') : null"
+        label="RTS (0 – 7,84)"
+        :interpretation="interp"
+        :severity="severity"
+        :rows="rows"
+      />
+    </template>
+
+    <template #info>
+      <h3>Codificación</h3>
+      <table class="ref-table">
+        <thead><tr><th>Código</th><th>GCS</th><th>TAS</th><th>FR</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>13–15</td><td>&gt; 89</td><td>10–29</td></tr>
+          <tr><td>3</td><td>9–12</td><td>76–89</td><td>&gt; 29</td></tr>
+          <tr><td>2</td><td>6–8</td><td>50–75</td><td>6–9</td></tr>
+          <tr><td>1</td><td>4–5</td><td>1–49</td><td>1–5</td></tr>
+          <tr><td>0</td><td>3</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
       <ul>
-        <li>&gt;89 — 4 puntos</li>
-        <li>76-89 — 3 puntos</li>
-        <li>50-75 — 2 puntos</li>
-        <li>1-49 — 1 punto</li>
-        <li>0 — 0 puntos</li>
+        <li>RTS = 0,9368·GCS + 0,7326·TAS + 0,2908·FR (códigos)</li>
+        <li>T-RTS (suma simple, 0–12) ≤ 11 → traslado a centro de trauma</li>
       </ul>
-    </div>
-
-    <div class="rts-block">
-      <h3>Frecuencia respiratoria (rpm)</h3>
-      <ul>
-        <li>10-29 — 4 puntos</li>
-        <li>&gt;29 — 3 puntos</li>
-        <li>6-9 — 2 puntos</li>
-        <li>1-5 — 1 punto</li>
-        <li>0 — 0 puntos</li>
-      </ul>
-    </div>
-
-    <p class="calc-hint">Referencia: ≥7,84 leve · 6-7,84 moderado · 4-6 grave · &lt;4 muy grave.</p>
-  </div>
-
-  <div v-else class="grid">
-    <button class="btn-glow" @click="openModal">Trauma SCORE</button>
-
-    <dialog ref="modal">
-      <h2>Trauma SCORE Revisado (RTS)</h2>
-      <p class="calc-hint">
-        RTS = 0,9368 × puntos Glasgow + 0,7326 × puntos TAS + 0,2908 × puntos FR. Referencia — el
-        clínico aplica la fórmula.
-      </p>
-
-      <div class="rts-block">
-        <h3>Glasgow</h3>
-        <ul>
-          <li>13-15 — 4 puntos</li>
-          <li>9-12 — 3 puntos</li>
-          <li>6-8 — 2 puntos</li>
-          <li>4-5 — 1 punto</li>
-          <li>3 — 0 puntos</li>
-        </ul>
-      </div>
-
-      <div class="rts-block">
-        <h3>Tensión sistólica (mmHg)</h3>
-        <ul>
-          <li>&gt;89 — 4 puntos</li>
-          <li>76-89 — 3 puntos</li>
-          <li>50-75 — 2 puntos</li>
-          <li>1-49 — 1 punto</li>
-          <li>0 — 0 puntos</li>
-        </ul>
-      </div>
-
-      <div class="rts-block">
-        <h3>Frecuencia respiratoria (rpm)</h3>
-        <ul>
-          <li>10-29 — 4 puntos</li>
-          <li>&gt;29 — 3 puntos</li>
-          <li>6-9 — 2 puntos</li>
-          <li>1-5 — 1 punto</li>
-          <li>0 — 0 puntos</li>
-        </ul>
-      </div>
-
-      <p class="calc-hint">Referencia: ≥7,84 leve · 6-7,84 moderado · 4-6 grave · &lt;4 muy grave.</p>
-
-      <button class="btn-glow" @click="closeModal">Cerrar</button>
-    </dialog>
-  </div>
+    </template>
+  </CalcShell>
 </template>
 
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import CalcShell from '../calc/CalcShell.vue';
+import NumField from '../calc/NumField.vue';
+import ResultPanel from '../calc/ResultPanel.vue';
 
-defineProps({
-  standalone: { type: Boolean, default: false },
-})
+defineProps<{ standalone?: boolean }>();
 
-const modal = ref(null)
-const openModal = () => modal.value?.showModal()
-const closeModal = () => modal.value?.close()
+const gcs = ref<number | null>(null);
+const tas = ref<number | null>(null);
+const fr = ref<number | null>(null);
+
+const codeGcs = (v: number) => (v >= 13 ? 4 : v >= 9 ? 3 : v >= 6 ? 2 : v >= 4 ? 1 : 0);
+const codeTas = (v: number) => (v > 89 ? 4 : v >= 76 ? 3 : v >= 50 ? 2 : v >= 1 ? 1 : 0);
+const codeFr = (v: number) => (v > 29 ? 3 : v >= 10 ? 4 : v >= 6 ? 2 : v >= 1 ? 1 : 0);
+
+const cGcs = computed(() => (gcs.value !== null ? codeGcs(gcs.value) : null));
+const cTas = computed(() => (tas.value !== null ? codeTas(tas.value) : null));
+const cFr = computed(() => (fr.value !== null ? codeFr(fr.value) : null));
+const complete = computed(() => cGcs.value !== null && cTas.value !== null && cFr.value !== null);
+
+const rts = computed(() =>
+  complete.value ? 0.9368 * cGcs.value! + 0.7326 * cTas.value! + 0.2908 * cFr.value! : 0,
+);
+const trts = computed(() => (complete.value ? cGcs.value! + cTas.value! + cFr.value! : 0));
+
+// Probabilidad de supervivencia aproximada según T-RTS (Champion et al.)
+const SURV = [3.7, 25, 28.6, 33.3, 33.3, 45.5, 63, 63.6, 66.7, 76.6, 87.9, 96.9, 99.5];
+
+const interp = computed(() => {
+  if (!complete.value) return 'Introduce GCS, TAS y FR';
+  if (trts.value <= 11) return 'Trauma grave · centro de trauma';
+  return 'Sin criterio fisiológico de gravedad';
+});
+const severity = computed(() => {
+  if (!complete.value) return 'neutral';
+  if (trts.value === 12) return 'mild';
+  if (trts.value >= 10) return 'moderate';
+  return 'severe';
+});
+const rows = computed(() =>
+  complete.value
+    ? [
+        { k: 'T-RTS (triaje)', v: `${trts.value} / 12`, hl: true },
+        { k: 'Supervivencia estimada', v: `≈ ${String(SURV[trts.value]).replace('.', ',')} %` },
+      ]
+    : [],
+);
+function reset() {
+  gcs.value = tas.value = fr.value = null;
+}
 </script>
 
 <style scoped>
-.rts-block { margin-bottom: 0.85rem; }
-.rts-block h3 {
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-subtitle);
-  margin: 0 0 0.3rem;
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.9rem;
 }
-.calc-page { max-width: 640px; margin: 0 auto; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-bottom: 0.5rem; }
+.ref-table th, .ref-table td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(45, 156, 219, 0.12); text-align: center; }
+.ref-table th { font-family: var(--font-display); color: var(--color-subtitle); font-weight: 600; }
+.ref-table td:first-child { font-family: var(--font-mono); color: var(--neon-glow); }
 </style>

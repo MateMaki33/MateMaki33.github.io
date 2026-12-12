@@ -2,29 +2,38 @@
 import Layout from '../../layouts/Layout.astro';
 import GlasgowComponent from '../../components/calculators/GlasgowComponent.vue';
 import QsofaComponent from '../../components/calculators/QsofaComponent.vue';
+import News2Component from '../../components/calculators/News2Component.vue';
 import TraumaScoreComponent from '../../components/calculators/TraumaScoreComponent.vue';
 import IndiceShocKComponent from '../../components/calculators/IndiceShocKComponent.vue';
 import ParcklandComponent from '../../components/calculators/ParcklandComponent.vue';
 import MadridDirectComponent from '../../components/calculators/MadridDirectComponent.vue';
 import IndiceTraumaPediatricoComponent from '../../components/calculators/IndiceTraumaPediatricoComponent.vue';
 import SuperficieQuemadaPediatricaComponent from '../../components/calculators/SuperficieQuemadaPediatricaComponent.vue';
+import PediatriaComponent from '../../components/calculators/PediatriaComponent.vue';
+import CodigoPptComponent from '../../components/calculators/CodigoPptComponent.vue';
+import PerfusionComponent from '../../components/calculators/PerfusionComponent.vue';
 import escalas from '../../data/escalas';
 
 export const getStaticPaths = () =>
-  escalas.map(({ id }) => ({ params: { id } }));
+  escalas.map((escala) => ({ params: { id: escala.id }, props: { escala } }));
 
 const { id } = Astro.params;
+const { escala } = Astro.props;
 ---
 
-<Layout>
+<Layout title={escala.label}>
   <div class="container">
-    {id === 'glasgow'       && <GlasgowComponent client:load standalone />}
-    {id === 'qsofa'         && <QsofaComponent client:load standalone />}
-    {id === 'trauma-score'  && <TraumaScoreComponent client:load standalone />}
-    {id === 'indice-shock'  && <IndiceShocKComponent client:load standalone />}
-    {id === 'parkland'      && <ParcklandComponent client:load standalone />}
-    {id === 'madrid-direct' && <MadridDirectComponent client:load standalone />}
-    {id === 'itp'             && <IndiceTraumaPediatricoComponent client:load standalone />}
-    {id === 'scq-pediatrica'  && <SuperficieQuemadaPediatricaComponent client:load standalone />}
+    {id === 'glasgow'        && <GlasgowComponent client:load standalone />}
+    {id === 'qsofa'          && <QsofaComponent client:load standalone />}
+    {id === 'news2'          && <News2Component client:load standalone />}
+    {id === 'trauma-score'   && <TraumaScoreComponent client:load standalone />}
+    {id === 'indice-shock'   && <IndiceShocKComponent client:load standalone />}
+    {id === 'parkland'       && <ParcklandComponent client:load standalone />}
+    {id === 'madrid-direct'  && <MadridDirectComponent client:load standalone />}
+    {id === 'itp'            && <IndiceTraumaPediatricoComponent client:load standalone />}
+    {id === 'scq-pediatrica' && <SuperficieQuemadaPediatricaComponent client:load standalone />}
+    {id === 'pediatria'      && <PediatriaComponent client:load standalone />}
+    {id === 'codigo-ppt'     && <CodigoPptComponent client:load standalone />}
+    {id === 'perfusiones'    && <PerfusionComponent client:load standalone />}
   </div>
 </Layout>

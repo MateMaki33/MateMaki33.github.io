@@ -2,55 +2,34 @@
 import imvData from "../collections/guia_imv.json";
 
 const data = imvData;
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
 ---
 
-<div class="container">
-  <h1>Guía IMV</h1>
+<div class="container code-page">
+  <CodeHead id="imv" title="Incidente de Múltiples Víctimas" intro={data.definicion} />
 
-  <div class="grid">
-    <!-- Botones para abrir cada sección -->
-    <button class="btn" onclick="modal_definicion.showModal(); modal_definicion.scrollTop = 0;">Definición</button>
-    <button class="btn" onclick="modal_criterios_imv.showModal(); modal_criterios_imv.scrollTop = 0;">Criterios de Activación</button>
-    <button class="btn" onclick="modal_canales.showModal(); modal_canales.scrollTop = 0;">Canales de Comunicación</button>
-    <button class="btn" onclick="modal_respuesta.showModal(); modal_respuesta.scrollTop = 0;">Respuesta Inicial</button>
-    <button class="btn" onclick="modal_roles.showModal(); modal_roles.scrollTop = 0;">Roles y Funciones</button>
-    <button class="btn" onclick="modal_triaje.showModal(); modal_triaje.scrollTop = 0;">Triaje</button>
-    <button class="btn" onclick="modal_finalizacion.showModal(); modal_finalizacion.scrollTop = 0;">Finalización</button>
-  </div>
-</div>
+  <a href="/triaje" class="btn triage-link">Triaje START · clasificar y contar víctimas</a>
 
-<!-- Modal Definición -->
-<dialog id="modal_definicion">
-  <h2>Definición</h2>
-  <p>{data.definicion}</p>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Criterios de Activación -->
-<dialog id="modal_criterios_imv">
-  <h2>Criterios de Activación</h2>
+  <div class="acc-list">
+  <Acc title="Criterios de Activación" open tone="ok">
+  
   <ul>
     {data.criterios_activacion.map(item => (
       <li>{item}</li>
     ))}
   </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Canales de Comunicación -->
-<dialog id="modal_canales">
-  <h2>Canales de Comunicación</h2>
+  </Acc>
+  <Acc title="Canales de Comunicación">
+  
   <ul>
     {Object.entries(data.canales_comunicacion).map(([canal, descripcion]) => (
       <li><strong>{canal}:</strong> {descripcion}</li>
     ))}
   </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Respuesta Inicial -->
-<dialog id="modal_respuesta">
-  <h2>Respuesta Inicial</h2>
+  </Acc>
+  <Acc title="Respuesta Inicial" open>
+  
   <div class="table-wrapper">
     <table>
       <thead>
@@ -76,12 +55,9 @@ const data = imvData;
 </tbody>
     </table>
   </div>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Roles y Funciones -->
-<dialog id="modal_roles">
-  <h2>Roles y Funciones</h2>
+  </Acc>
+  <Acc title="Roles y Funciones">
+  
 
   <!-- JDS -->
   {data.roles?.JDS && (
@@ -170,13 +146,9 @@ const data = imvData;
       </ul>
     </section>
   )}
-
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Triaje -->
-<dialog id="modal_triaje">
-  <h2>Triaje</h2>
+  </Acc>
+  <Acc title="Triaje" open tone="warn">
+  
   <ul>
     {data.triage.tipos.map(t => (
       <li>{t}</li>
@@ -184,12 +156,9 @@ const data = imvData;
   </ul>
   <p><strong>Evacuación prioritaria:</strong> {data.triage.criterios_evacuacion_prioritaria}</p>
   <p><strong>Observaciones:</strong> {data.triage.observaciones}</p>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<!-- Modal Finalización -->
-<dialog id="modal_finalizacion">
-  <h2>Finalización del IMV</h2>
+  </Acc>
+  <Acc title="Finalización del IMV">
+  
   <h3>Condiciones para finalizar</h3>
   <ul>
     {data.finalizacion.condiciones.map(cond => (<li>{cond}</li>))}
@@ -202,10 +171,12 @@ const data = imvData;
   <ul>
     {data.finalizacion.informe_final.map(item => (<li>{item}</li>))}
   </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
+  </Acc>
+  </div>
+</div>
 
 <style>
+.triage-link { width: 100%; border-color: rgba(234, 179, 8, 0.5); color: #fde68a; background: rgba(234, 179, 8, 0.08); }
   .table-wrapper {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -249,14 +220,6 @@ td span {
   white-space: normal;
 }
 
-/* Dialog responsive */
-dialog {
-  width: 100%;
-  max-width: min(900px, 100vw - 2rem);
-  margin: auto;
-  padding: 1rem;
-}
-dialog::backdrop { backdrop-filter: blur(2px); }
 
 /* ---- MÓVIL ---- */
 @media (max-width: 600px) {

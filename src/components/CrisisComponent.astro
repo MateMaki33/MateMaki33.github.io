@@ -1,56 +1,55 @@
 ---
 import crisisData from "../collections/crisis.json";
-const data = crisisData;
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
+
+const d = crisisData.codigo_crisis;
+const fases = [d.manejo_estatus.fase_1, d.manejo_estatus.fase_2, d.manejo_estatus.fase_3, d.manejo_estatus.fase_4];
 ---
 
+<div class="container code-page">
+  <CodeHead id="crisis" title="Código Crisis" intro="Crisis epiléptica y estatus: activación, tratamiento escalonado por tiempos y hospitales de destino." />
 
-<div class="container">
-  <h1>Código Crisis</h1>
+  <div class="acc-list">
+    <Acc title="Criterios de inclusión" open tone="ok" count={d.criterios_inclusion.length}>
+      <ul>{d.criterios_inclusion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
 
-  <div class="grid">
-    <button class="btn" onclick="modal_inclusion.showModal(); modal_inclusion.scrollTop = 0;">Criterios de Inclusión</button>
-    <button class="btn" onclick="modal_exclusion.showModal(); modal_exclusion.scrollTop = 0;">Criterios de Exclusión</button>
-    <button class="btn" onclick="modal_hosp_ped.showModal(); modal_hosp_ped.scrollTop = 0;">Hospitales Pediátricos</button>
-    <button class="btn" onclick="modal_hosp_gen.showModal(); modal_hosp_gen.scrollTop = 0;">Hospitales Generales</button>
+    <Acc title="Criterios de exclusión" open tone="danger" count={d.criterios_exclusion.length}>
+      <ul>{d.criterios_exclusion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Tratamiento del estatus por tiempos" open tone="warn">
+      <ol class="timeline">
+        {fases.map((f) => (
+          <li>
+            <h3>{f.titulo}</h3>
+            <ul>{f.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <p class="src">Fuente: {d.manejo_estatus.fuente}. Para el volumen exacto por peso usa la <a href="/escalas/pediatria">calculadora pediátrica</a>.</p>
+    </Acc>
+
+    <Acc title="Hospitales pediátricos" count={d.traslado.hospitales_pediatricos.length}>
+      <ul class="cols">{d.traslado.hospitales_pediatricos.map((h) => <li>{h}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Hospitales de adultos" count={d.traslado.hospitales.length}>
+      <ul class="cols">{d.traslado.hospitales.map((h) => <li>{h}</li>)}</ul>
+    </Acc>
   </div>
 </div>
 
-<dialog id="modal_inclusion">
-  <h2>Criterios de Inclusión</h2>
-  <ul>
-    {data.codigo_crisis.criterios_inclusion.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_exclusion">
-  <h2>Criterios de Exclución</h2>
-  <ul>
-    {data.codigo_crisis.criterios_exclusion.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_hosp_ped">
-  <h2>Hospitales Pediátricos</h2>
-  <ul>
-    {data.codigo_crisis.traslado.hospitales_pediatricos.map(h => (
-      <li>{h}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_hosp_gen">
-  <h2>Hospitales Generales</h2>
-  <ul>
-    {data.codigo_crisis.traslado.hospitales.map(h => (
-      <li>{h}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
+<style>
+  .timeline { list-style: none; margin: 0.5rem 0 0; padding: 0; border-left: 2px solid rgba(245, 158, 11, 0.35); }
+  .timeline > li { position: relative; padding: 0 0 0.6rem 1rem; margin: 0; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: -7px; top: 0.75rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--neon-orange); box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+  }
+  .timeline h3 { margin: 0.4rem 0 0.1rem; color: var(--neon-glow); }
+  .src { font-size: 0.8rem; color: rgba(228, 239, 248, 0.5); }
+  .cols { columns: 2 220px; }
+</style>

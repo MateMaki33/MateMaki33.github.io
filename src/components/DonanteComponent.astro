@@ -1,65 +1,41 @@
 ---
 import donanteData from "../collections/donante.json";
-const data = donanteData.codigo_donante;
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
+
+const d = donanteData.codigo_donante;
 ---
 
+<div class="container code-page">
+  <CodeHead id="donante" intro="Donante en asistolia no controlada (tipo II de Maastricht) tras PCR refractaria." />
 
-<div class="container">
-  <h1>Código Donante</h1>
-
-  <div class="grid">
-    <button class="btn" onclick="modal_inclusion.showModal(); modal_inclusion.scrollTop = 0;">Criterios de Inclusión</button>
-    <button class="btn" onclick="modal_exclusion.showModal(); modal_exclusion.scrollTop = 0;">Criterios de Exclusión</button>
-    <button class="btn" onclick="modal_evaluacion.showModal(); modal_evaluacion.scrollTop = 0;">Evaluación Inicial</button>
-    <button class="btn" onclick="modal_traslado.showModal(); modal_traslado.scrollTop = 0;">Traslado</button>
-    <button class="btn" onclick="modal_hospital.showModal(); modal_hosppital.scrollTop = 0;">Hospital</button>
+  <div class="callout">
+    <b>Hospital de referencia:</b> {d.hospital_referencia} · No iniciar traslado sin aceptación de la Coordinación de Trasplantes.
   </div>
+
+  <div class="acc-list">
+    <Acc title="Criterios de inclusión" open tone="ok" count={d.criterios_inclusion.length}>
+      <ul>{d.criterios_inclusion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Criterios de exclusión" open tone="danger" count={d.criterios_exclusion.length}>
+      <ul>{d.criterios_exclusion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Evaluación inicial" count={d.evaluacion_inicial.items.length}>
+      <ul>{d.evaluacion_inicial.items.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Mantenimiento y traslado" count={d.traslado.length}>
+      <ol class="steps">{d.traslado.map((c) => <li>{c}</li>)}</ol>
+    </Acc>
+  </div>
+
+  <a href="/pcr" class="btn pcr-link">Abrir cronómetro de PCR</a>
 </div>
 
-<dialog id="modal_inclusion">
-  <h2>Criterios de Inclusión</h2>
-  <ul>
-    {data.criterios_inclusion.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_exclusion">
-  <h2>Criterios de Exclusión</h2>
-  <ul>
-    {data.criterios_exclusion.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_evaluacion">
-  <h2>Evaluación Inicial</h2>
-  <ul>
-    {data.evaluacion_inicial.items.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_traslado">
-  <h2>Traslado</h2>
-  <ul>
-    {data.traslado.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_hospital">
-  <h2>Hospital</h2>
-  <ul>
-      <li>{data.hospital_referencia}</li>
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
+<style>
+  .steps { margin: 0.6rem 0 0; padding-left: 1.3rem; }
+  .steps li { margin: 0.4rem 0; font-size: var(--font-size-li); }
+  .pcr-link { width: 100%; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.08); }
+</style>

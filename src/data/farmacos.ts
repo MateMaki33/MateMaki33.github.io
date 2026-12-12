@@ -40,11 +40,11 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Intox. paracetamol: 150 mg/kg en 200 mL de suero (1 hora) Prevención nefropatía contrastes yodados: 600 mg c/12 h junto hidratació n"
+        "descripcion": "Intox. paracetamol: 150 mg/kg en 200 mL de suero (1 hora) Prevención nefropatía contrastes yodados: 600 mg c/12 h junto hidratación"
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosismantenimientointox . paracetamol: 2ª perfusión: 50 mg/kg en 500 mL de suero (4 horas) 3ª perfusión: de 100 mg/kg en 500 mL suero (16 horas)"
+        "descripcion": "Dosis mantenimiento intox. paracetamol: 2ª perfusión: 50 mg/kg en 500 mL de suero (4 horas) 3ª perfusión: de 100 mg/kg en 500 mL suero (16 horas)"
       },
       {
         "tipo": "otros",
@@ -215,7 +215,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Primera dosis: 6 mg sin diluir rá pido seguido de 20 mL de suero en bolo rápido Segunda dosis: 12 mg sin diluir rápido seguido de 20 mL de suero en bolo rápido Tercera dosis: 12 mg sin diluir rá pido seguido de 20 mL de suero salino en bolo rápido Dilución: no es necesario diluir"
+        "descripcion": "Primera dosis: 6 mg sin diluir rápido seguido de 20 mL de suero en bolo rápido Segunda dosis: 12 mg sin diluir rápido seguido de 20 mL de suero en bolo rápido Tercera dosis: 12 mg sin diluir rápido seguido de 20 mL de suero salino en bolo rápido Dilución: no es necesario diluir"
       },
       {
         "tipo": "perfusion",
@@ -753,7 +753,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Agitación/agresividad: 20 a 200 mg/ dıá Alcoholismo: 50 a 100 mg c/ 3 -4 horas Dilución: reconstituir 20 mg con 2 mL API o 50 mg con 2,5 mL API. Posteriormente diluir en 50 mL suero (10 - 15 min)"
+        "descripcion": "Agitación/agresividad: 20 a 200 mg/ día Alcoholismo: 50 a 100 mg c/ 3 -4 horas Dilución: reconstituir 20 mg con 2 mL API o 50 mg con 2,5 mL API. Posteriormente diluir en 50 mL suero (10 - 15 min)"
       },
       {
         "tipo": "perfusion",
@@ -985,11 +985,11 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis estándar: 5 - 10 mg c/4 - 6 h Máx: 60 mg/dıá . En ancianos reducir dosis Crisis comiciales: 0,15 - 0,20 mg/kg Dilución: 10 mg + 8 mL suero (1 mg/mL)"
+        "descripcion": "Dosis estándar: 5 - 10 mg c/4 - 6 h Máx: 60 mg/día . En ancianos reducir dosis Crisis comiciales: 0,15 - 0,20 mg/kg Dilución: 10 mg + 8 mL suero (1 mg/mL)"
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosis: 50 mg en 90 mL suero al ritmo según patologıá"
+        "descripcion": "Dosis: 50 mg en 90 mL suero al ritmo según patologiá"
       },
       {
         "tipo": "otros",
@@ -1042,7 +1042,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Estado epiléptico: 15 mg/kg Dosis Má xima de inicio 1,5 gramos (monitorizació n) Dilución: 1 gramo en 500 mL de suero a pasar en 30 minutos *"
+        "descripcion": "Estado epiléptico: 15 mg/kg Dosis Máxima de inicio 1,5 gramos (monitorización) Dilución: 1 gramo en 500 mL de suero a pasar en 30 minutos *"
       },
       {
         "tipo": "otros",
@@ -1199,7 +1199,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 50 mg c/8 h Máx: 150 mg/dıá Dilución: 50 mL suero (10 - 30 minutos)"
+        "descripcion": "Dosis: 50 mg c/8 h Máx: 150 mg/día Dilución: 50 mL suero (10 - 30 minutos)"
       },
       {
         "tipo": "perfusion",
@@ -2121,7 +2121,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dilución: 200 mg en 100 mL de suero (2 - 4 mL/hora) sin sobrepasar los 6 gramos/dıá"
+        "descripcion": "Dilución: 200 mg en 100 mL de suero (2 - 4 mL/hora) sin sobrepasar los 6 gramos/día"
       },
       {
         "tipo": "otros",
@@ -2222,7 +2222,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 10 mg (30 si el dolor es muy intenso) c/4 - 6 h. (Máx: 90 mg/dıá ) Dilución: añ adir 2 mL de suero al mL de la ampolla (30 mg/ 3 mL). Diluir en 50 - 100 mL de suero. Administrar en 5 minutos"
+        "descripcion": "Dosis: 10 mg (30 si el dolor es muy intenso) c/4 - 6 h. (Máx: 90 mg/día ) Dilución: añ adir 2 mL de suero al mL de la ampolla (30 mg/ 3 mL). Diluir en 50 - 100 mL de suero. Administrar en 5 minutos"
       },
       {
         "tipo": "perfusion",
@@ -2636,7 +2636,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 0,4 - 2 mg c/2 min Máx: 10mg. En pacientes con toma de opioides cró nica, reducir la dosis a la mitad para evitar deprivació n/convulsiones Dilución: Sin diluir en 10 segundos"
+        "descripcion": "Dosis: 0,4 - 2 mg c/2 min Máx: 10mg. En pacientes con toma de opioides crónica, reducir la dosis a la mitad para evitar deprivación/convulsiones Dilución: Sin diluir en 10 segundos"
       },
       {
         "tipo": "perfusion",
@@ -3409,7 +3409,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Deprivación alcohólica: 100 mg/dia Sd. Wernicke: 500 mg c/ 8 horas DéJicit vit. B1: 5 - 30 mg c/8 horas Suplemento nutrición parenteral: 6 mg/dıá Dilución: 100 mL suero 30 minutos Nota: el fármaco no tiene indicado su uso IV"
+        "descripcion": "Deprivación alcohólica: 100 mg/dia Sd. Wernicke: 500 mg c/ 8 horas DéJicit vit. B1: 5 - 30 mg c/8 horas Suplemento nutrición parenteral: 6 mg/día Dilución: 100 mL suero 30 minutos Nota: el fármaco no tiene indicado su uso IV"
       },
       {
         "tipo": "perfusion",
@@ -3674,7 +3674,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosis: 0,5 - 1 mg/kg/dı́a pudiéndose incrementar a 1,5 mg /kg/dıá Dilución: 7 ampollas en 500 mL de suero (11 mL/ h)*"
+        "descripcion": "Dosis: 0,5 - 1 mg/kg/día pudiéndose incrementar a 1,5 mg /kg/día Dilución: 7 ampollas en 500 mL de suero (11 mL/ h)*"
       },
       {
         "tipo": "otros",
@@ -3839,7 +3839,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Herpes genital, varicela-zóster y profilaxis o herpes simple en inmunodeprimidos: 5 mg/kg c/8 horas Varicela-zóster en inmunodeprimidos y encefalitis por herpes simple: 10 mg/kg c/8 horas Dilución: reconstituir vial con 10 mL de API y diluir hastaalcanzaruna concentración máxima del 0,5% (50 mL para 250 mg y 100 mL para 500 mg), infundir en, al menos, 1 hora"
+        "descripcion": "Herpes genital, varicela-zóster y profilaxis o herpes simple en inmunodeprimidos: 5 mg/kg c/8 horas Varicela-zóster en inmunodeprimidos y encefalitis por herpes simple: 10 mg/kg c/8 horas Dilución: reconstituir vial con 10 mL de API y diluir hasta alcanzar una concentración máxima del 0,5% (50 mL para 250 mg y 100 mL para 500 mg), infundir en, al menos, 1 hora"
       },
       {
         "tipo": "otros",
@@ -3921,7 +3921,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Bacteriemia, septicemia, ITU, inf. resp., neutropenia febril: 15 mg/kg dosis ú nica. Pauta continuada (5 - 7,5 mg/kg) ajustando niveles de pico y valle. Dilución: 100 - 200 mL de suero en 30 - 60 minutos"
+        "descripcion": "Bacteriemia, septicemia, ITU, inf. resp., neutropenia febril: 15 mg/kg dosis única. Pauta continuada (5 - 7,5 mg/kg) ajustando niveles de pico y valle. Dilución: 100 - 200 mL de suero en 30 - 60 minutos"
       },
       {
         "tipo": "perfusion",
@@ -4062,7 +4062,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosis: 500 mg/dıá durante al menos 1 o 2 dias consecutivos seguido de pauta oral durante 5 dıá s. Dilución: reconstituir con 4,8 mL de API e diluir hasta conseguir una concentración de 1 mg/mL o 2 mg/mL (500 mL o 250 mL). Infundir en 2 horas."
+        "descripcion": "Dosis: 500 mg/día durante al menos 1 o 2 dias consecutivos seguido de pauta oral durante 5 día s. Dilución: reconstituir con 4,8 mL de API e diluir hasta conseguir una concentración de 1 mg/mL o 2 mg/mL (500 mL o 250 mL). Infundir en 2 horas."
       },
       {
         "tipo": "otros",
@@ -4602,7 +4602,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 2,5 mg/kg. Se puede repetir dosis c/15 min hasta controlar sıń tomas o llegar a dosis máxima (10 mg/kg) Dilución: disolver con 60 mL de agua destilada y seguidamente diluir en suero. Administrar en 15 minutos"
+        "descripcion": "Dosis: 2,5 mg/kg. Se puede repetir dosis c/15 min hasta controlar siń tomas o llegar a dosis máxima (10 mg/kg) Dilución: disolver con 60 mL de agua destilada y seguidamente diluir en suero. Administrar en 15 minutos"
       },
       {
         "tipo": "perfusion",
@@ -4653,7 +4653,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Inf. piel y partes blandas: 6 mg/kg/dıá Endocarditis infecciosa: 8 -10 mg/kg/dıá Dilución: reconstituir con 7 mL API, girar lentamente el vial y reposar 10 min e diluir en 50 mL suero (30 minutos)"
+        "descripcion": "Inf. piel y partes blandas: 6 mg/kg/día Endocarditis infecciosa: 8 -10 mg/kg/día Dilución: reconstituir con 7 mL API, girar lentamente el vial y reposar 10 min e diluir en 50 mL suero (30 minutos)"
       },
       {
         "tipo": "perfusion",
@@ -4834,7 +4834,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Estado epiléptico: 15 mg/kg Dosis Má xima de inicio 1,5 gramos (monitorizació n) Dilución: 1 gramo en 500 mL de suero a pasar en 30 minutos *"
+        "descripcion": "Estado epiléptico: 15 mg/kg Dosis Máxima de inicio 1,5 gramos (monitorización) Dilución: 1 gramo en 500 mL de suero a pasar en 30 minutos *"
       },
       {
         "tipo": "otros",
@@ -4952,7 +4952,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 200 - 400 mg/kg/dıá repartida en 2 -3 administraciones diarias Dilución: reconstituir vial con disolvente e diluir con suero. Administrar durante 1 hora"
+        "descripcion": "Dosis: 200 - 400 mg/kg/día repartida en 2 -3 administraciones diarias Dilución: reconstituir vial con disolvente e diluir con suero. Administrar durante 1 hora"
       },
       {
         "tipo": "perfusion",
@@ -5125,7 +5125,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 0,5 - 1 gramo cada 6 - 8 horas Dilució n: reconstituir con 10 mL de API y disolver en 100 mL de suero. Administrar entre 20-30 minutos (hasta 500 mg) y 40-60 minutos (> 500 mg)"
+        "descripcion": "Dosis: 0,5 - 1 gramo cada 6 - 8 horas Dilución: reconstituir con 10 mL de API y disolver en 100 mL de suero. Administrar entre 20-30 minutos (hasta 500 mg) y 40-60 minutos (> 500 mg)"
       },
       {
         "tipo": "perfusion",
@@ -5300,7 +5300,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Coma mixedematoso: 1º dıá: 500 mcg (250 mcg en ancianos y/o ICC). 2º dıá: 100 - 200 mcg. Resto dıá s: 100 mcg Hipotiroidismo severo sin coma: 100 mcg IV + 100 mcg oral Dilución en bolo: diluir dosis en 5 mL API y administrar en 2 - 3 minutos"
+        "descripcion": "Coma mixedematoso: 1º día: 500 mcg (250 mcg en ancianos y/o ICC). 2º día: 100 - 200 mcg. Resto día s: 100 mcg Hipotiroidismo severo sin coma: 100 mcg IV + 100 mcg oral Dilución en bolo: diluir dosis en 5 mL API y administrar en 2 - 3 minutos"
       },
       {
         "tipo": "perfusion",
@@ -5493,7 +5493,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 500 mg c/ 6 - 8 horas Dilución: frasco preparado para administració n directa (20 - 60 minutos)"
+        "descripcion": "Dosis: 500 mg c/ 6 - 8 horas Dilución: frasco preparado para administración directa (20 - 60 minutos)"
       },
       {
         "tipo": "perfusion",
@@ -5528,7 +5528,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Trasplante renal/hepático: 1 gc/12 horas Trasplante cardiaco: 1,5 gc/12 horas Dilución: cada vial debe diluirse con 14 mL de solució n. Agitar suavemente y diluir el contenido con 250 mL de suero en un tiempo superior a 120 minutos"
+        "descripcion": "Trasplante renal/hepático: 1 gc/12 horas Trasplante cardiaco: 1,5 gc/12 horas Dilución: cada vial debe diluirse con 14 mL de solución. Agitar suavemente y diluir el contenido con 250 mL de suero en un tiempo superior a 120 minutos"
       },
       {
         "tipo": "perfusion",
@@ -5563,7 +5563,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: 400 mg / dıá Dilución: frasco preparado para la administració n directa ( 60 minutos)"
+        "descripcion": "Dosis: 400 mg / día Dilución: frasco preparado para la administración directa ( 60 minutos)"
       },
       {
         "tipo": "perfusion",
@@ -5599,11 +5599,11 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Intox. paracetamol: 150 mg/kg en 200 mL de suero (1 hora) Prevención nefropatía contrastes yodados: 600 mg c/12 h junto hidratació n"
+        "descripcion": "Intox. paracetamol: 150 mg/kg en 200 mL de suero (1 hora) Prevención nefropatía contrastes yodados: 600 mg c/12 h junto hidratación"
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosismantenimientointox . paracetamol: 2ª perfusión: 50 mg/kg en 500 mL de suero (4 horas) 3ª perfusión: de 100 mg/kg en 500 mL suero (16 horas)"
+        "descripcion": "Dosis mantenimiento intox. paracetamol: 2ª perfusión: 50 mg/kg en 500 mL de suero (4 horas) 3ª perfusión: de 100 mg/kg en 500 mL suero (16 horas)"
       },
       {
         "tipo": "otros",
@@ -5876,7 +5876,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: Ver indicació n deseada Dilución: en 50 mL suero en 10 - 15 minutos"
+        "descripcion": "Dosis: Ver indicación deseada Dilución: en 50 mL suero en 10 - 15 minutos"
       },
       {
         "tipo": "perfusion",
@@ -5902,11 +5902,11 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dilución: dilució n máxima por vıá periférica 20 mEq/h en 500 mL. Por vıá central 40 mEq/h en 500 mL. Administrar en 1 hora."
+        "descripcion": "Dilución: dilución máxima por vía periférica 20 mEq/h en 500 mL. Por vía central 40 mEq/h en 500 mL. Administrar en 1 hora."
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dosis: 40 - 80 mEq repartido en la cantidad de suero en 24 horas en aquellos pacientes que se encuentren en dieta absoluta o segú n precise"
+        "descripcion": "Dosis: 40 - 80 mEq repartido en la cantidad de suero en 24 horas en aquellos pacientes que se encuentren en dieta absoluta o según precise"
       },
       {
         "tipo": "otros",
@@ -5973,7 +5973,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis por cada 100 UI Heparina: administrar 1 mg (0,1 mL) si el tiempo desde la administració n de la heparina es < 15 min. Administrar 5 mg (0,5 mL) si el tiempo desde la administració n de heparina es > 30 minutos. Dilución: diluir en 100 mL de suero. Administrar durante 10 minutos"
+        "descripcion": "Dosis por cada 100 UI Heparina: administrar 1 mg (0,1 mL) si el tiempo desde la administración de la heparina es < 15 min. Administrar 5 mg (0,5 mL) si el tiempo desde la administración de heparina es > 30 minutos. Dilución: diluir en 100 mL de suero. Administrar durante 10 minutos"
       },
       {
         "tipo": "perfusion",
@@ -6005,7 +6005,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: segú n cálculo de natremia deseada. No se debe reponer más de 10 mEq en 24 horas Dilución: 3% a 250 mL suero (3 - 5 minutos)"
+        "descripcion": "Dosis: según cálculo de natremia deseada. No se debe reponer más de 10 mEq en 24 horas Dilución: 3% a 250 mL suero (3 - 5 minutos)"
       },
       {
         "tipo": "perfusion",
@@ -6095,7 +6095,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Trasplante hepático: 0,01 -0,5 mg/kg/dıá Trasplante renal: 0,05 - 0,10 mg/kg/dıá Trasplante cardio: 0,01-0,02 mg/kg/dıá Dilución: diluir en 250 - 500 mL en perfusión continua durante 24 horas solo hasta que el paciente tolere la vıá oral"
+        "descripcion": "Trasplante hepático: 0,01 -0,5 mg/kg/día Trasplante renal: 0,05 - 0,10 mg/kg/día Trasplante cardio: 0,01-0,02 mg/kg/día Dilución: diluir en 250 - 500 mL en perfusión continua durante 24 horas solo hasta que el paciente tolere la vía oral"
       },
       {
         "tipo": "otros",
@@ -6126,7 +6126,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Dosis: bolo ú nico segú n peso < 60 kg: 6 mL (30 mg) 60 - 70 kg: 7 mL (35 mg) 71 - 80 kg: 8 mL (40 mg) 81 - 90 kg: 9 mL (45 mg) > 90 kg: 10 mL )(50 mg) Dilución: vial con jeringa precargada"
+        "descripcion": "Dosis: bolo único según peso < 60 kg: 6 mL (30 mg) 60 - 70 kg: 7 mL (35 mg) 71 - 80 kg: 8 mL (40 mg) 81 - 90 kg: 9 mL (45 mg) > 90 kg: 10 mL )(50 mg) Dilución: vial con jeringa precargada"
       },
       {
         "tipo": "perfusion",
@@ -6165,7 +6165,7 @@ export const FARMACOS = {
       },
       {
         "tipo": "perfusion",
-        "descripcion": "Dilución: 1 mg en 250 mL suero (4 µg/mL) Segú n respuesta. Unidad: mL/h."
+        "descripcion": "Dilución: 1 mg en 250 mL suero (4 µg/mL) Según respuesta. Unidad: mL/h."
       },
       {
         "tipo": "otros",
@@ -6282,11 +6282,11 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Inducción: 50 - 70 mg (30 seg) a intervalos de 5 - 15 minutos Status epiléptico: 75 - 125 mg (Máx: 250mg) Presión intracraneal: 1,5 - 3 mg/kg segú n necesidades Dilución: diluir 500 mg con 10 mL suero (50 mg/mL) durante mıń imo 30 segundos"
+        "descripcion": "Inducción: 50 - 70 mg (30 seg) a intervalos de 5 - 15 minutos Status epiléptico: 75 - 125 mg (Máx: 250mg) Presión intracraneal: 1,5 - 3 mg/kg según necesidades Dilución: diluir 500 mg con 10 mL suero (50 mg/mL) durante miń imo 30 segundos"
       },
       {
         "tipo": "perfusion",
-        "descripcion": "No se recomienda infusió n continua"
+        "descripcion": "No se recomienda infusión continua"
       },
       {
         "tipo": "otros",
@@ -6404,7 +6404,7 @@ export const FARMACOS = {
     "dosis": [
       {
         "tipo": "bolo",
-        "descripcion": "Enfermedad de Paget: 5 mg Hipercalcemia tumoral: 4 mg (hidratar antes y después de administració n) Insuficiencia renal (ClCr 60 mL/min): 4 mg Dilución: en 100 mL suero en 15 minutos"
+        "descripcion": "Enfermedad de Paget: 5 mg Hipercalcemia tumoral: 4 mg (hidratar antes y después de administración) Insuficiencia renal (ClCr 60 mL/min): 4 mg Dilución: en 100 mL suero en 15 minutos"
       },
       {
         "tipo": "perfusion",

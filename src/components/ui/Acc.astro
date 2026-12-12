@@ -1,0 +1,26 @@
+---
+/**
+ * Sección plegable de protocolo. Sustituye al patrón botón → modal:
+ * el contenido queda en la página, se puede escanear y buscar (Ctrl+F).
+ */
+interface Props {
+  title: string;
+  open?: boolean;
+  tone?: 'danger' | 'warn' | 'ok';
+  count?: number;
+  tag?: string;
+  id?: string;
+}
+const { title, open = false, tone, count, tag, id } = Astro.props;
+---
+
+<details class:list={['acc', tone && `acc--${tone}`]} open={open} id={id}>
+  <summary>
+    {tag && <span class="acc-tag">{tag}</span>}
+    <span>{title}</span>
+    {count !== undefined && <span class="acc-count">{count}</span>}
+  </summary>
+  <div class="acc-body">
+    <slot />
+  </div>
+</details>

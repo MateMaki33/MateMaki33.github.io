@@ -1,0 +1,17 @@
+---
+import codigos from '../../data/codigos';
+
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+}
+const { id, title, intro } = Astro.props;
+const c = codigos.find((x) => x.id === id);
+---
+
+<header class="code-head" style={`--accent:${c?.accent ?? 'var(--color-primary)'}`}>
+  <span class="eyebrow">{c?.system ?? 'Código'} · Madrid 112</span>
+  <h1>{title ?? `Código ${c?.label}`}</h1>
+  {(intro ?? c?.desc) && <p>{intro ?? c?.desc}</p>}
+</header>

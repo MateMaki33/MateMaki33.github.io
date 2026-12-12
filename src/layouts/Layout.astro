@@ -2,60 +2,108 @@
 import { ClientRouter } from "astro:transitions";
 import LegalComponent from "../components/LegalComponent.astro";
 import NavMenuComponent from "../components/NavMenuComponent.astro";
+import GlobalSearch from "../components/GlobalSearch.vue";
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const fullTitle = title ? `${title} · MadRescue112` : 'MadRescue112 · Emergencias prehospitalarias';
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="José Luis Díaz García"/>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#05101e" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MadRescue" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="generator" content={Astro.generator} />
-    <title>MadRescue112</title>
+    <title>{fullTitle}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <ClientRouter/>
   </head>
   <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
     <NavMenuComponent></NavMenuComponent>
-    <slot />
+    <main id="main">
+      <slot />
+    </main>
+
+    <GlobalSearch client:idle transition:persist />
 
     <footer class="footer">
       <div class="footer-inner">
-
         <div class="footer-brand">
           <div class="footer-logo">MadRescue<span>112</span></div>
-          <p class="footer-tagline">Herramienta de referencia clínica para emergencias prehospitalarias — Madrid 112 CAM</p>
-          <p class="footer-copy">© 2025 José Luis Díaz García</p>
+          <p class="footer-tagline">Referencia clínica de bolsillo para emergencias prehospitalarias · Madrid 112</p>
+          <p class="footer-copy">© {year} José Luis Díaz García</p>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-heading">Recursos</h4>
+          <h4 class="footer-heading">Consulta</h4>
           <ul class="footer-links">
+            <li><a href="/bibliografia">Bibliografía</a></li>
+            <li><a href="/farmacos">Vademécum</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Enlaces</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.semes.org" target="_blank" rel="noopener noreferrer">SEMES</a></li>
+            <li><a href="https://cima.aemps.es" target="_blank" rel="noopener noreferrer">CIMA · AEMPS</a></li>
             <li><a href="https://www.nutruxiq.com" target="_blank" rel="noopener noreferrer">Blog Nutruxiq</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4 class="footer-heading">Organismos</h4>
-          <ul class="footer-links">
-            <li><a href="https://www.semes.org" target="_blank" rel="noopener noreferrer">SEMES</a></li>
-          </ul>
-        </div>
-
         <div class="footer-col footer-legal-col">
-          <h4 class="footer-heading">Legal</h4>
+          <h4 class="footer-heading">Uso</h4>
           <LegalComponent></LegalComponent>
         </div>
-
       </div>
 
       <div class="footer-bottom">
-        Herramienta no oficial · Solo para uso formativo y de referencia · No sustituye protocolos oficiales
+        Uso personal · Verifica siempre dosis y criterios con el protocolo vigente
+        <span class="footer-build" id="sw-status"></span>
       </div>
     </footer>
+
+    <script>
+      // ── Service worker: funcionamiento offline ──
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        navigator.serviceWorker.register('/sw.js').then(() => {
+          const el = document.getElementById('sw-status');
+          if (el) el.textContent = ' · Disponible sin conexión';
+        }).catch(() => {});
+      }
+
+      // ── Recientes: guarda las últimas páginas de herramientas visitadas ──
+      const KEY = 'mr-recent-v1';
+      function track() {
+        const p = location.pathname.replace(/\/$/, '');
+        if (!p || p === '' || p === '/' || p === '/404') return;
+        const title = document.title.split(' · ')[0];
+        try {
+          const list: { p: string; t: string }[] = JSON.parse(localStorage.getItem(KEY) || '[]');
+          const next = [{ p, t: title }, ...list.filter((x) => x.p !== p)].slice(0, 6);
+          localStorage.setItem(KEY, JSON.stringify(next));
+        } catch { /* modo privado */ }
+      }
+      document.addEventListener('astro:page-load', track);
+    </script>
   </body>
 </html>
 
@@ -143,6 +191,12 @@ import NavMenuComponent from "../components/NavMenuComponent.astro";
     --z-nav:        100;
     --z-dropdown:   200;
     --z-overlay:    99;
+    --bottom-bar:   0px;
+  }
+
+  @media (max-width: 768px) {
+    :root { --bottom-bar: 62px; }
+    body { padding-bottom: calc(var(--bottom-bar) + env(safe-area-inset-bottom)); }
   }
 
   /* ═══════════════════════════════════════════════
@@ -153,11 +207,13 @@ import NavMenuComponent from "../components/NavMenuComponent.astro";
   }
 
   html {
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
     margin: 0;
     padding: 0;
     font-size: var(--font-size-base);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -167,8 +223,7 @@ import NavMenuComponent from "../components/NavMenuComponent.astro";
     font-weight: 400;
     color: var(--color-text);
     line-height: 1.65;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: clip;
 
     background-color: var(--color-bg-start);
     background-image:
@@ -910,4 +965,157 @@ import NavMenuComponent from "../components/NavMenuComponent.astro";
       padding: 0.75rem 1rem;
     }
   }
+
+  /* ═══════════════════════════════════════════════
+     ACCESIBILIDAD / UTILIDADES
+  ═══════════════════════════════════════════════ */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 1000;
+    padding: 0.6rem 1rem;
+    background: var(--color-primary);
+    color: #021018;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 0.5rem; }
+  :focus-visible { outline: 2px solid var(--color-subtitle); outline-offset: 2px; }
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  input[type="checkbox"], input[type="radio"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+  input[type="search"]::-webkit-search-cancel-button { filter: invert(0.7); }
+  .footer-build { opacity: 0.85; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACORDEONES (contenido de los códigos)
+     <details class="acc"> sustituye a los modales:
+     todo el protocolo visible y escaneable en una página.
+  ═══════════════════════════════════════════════ */
+  .acc-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .acc {
+    --accent: var(--color-primary);
+    width: 100%;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .acc > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 54px;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    user-select: none;
+  }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary::after {
+    content: '';
+    margin-left: auto;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .acc[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .acc > summary:hover { background: rgba(45, 156, 219, 0.05); }
+  .acc .acc-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: rgba(228, 239, 248, 0.45);
+  }
+  .acc-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 0.12rem 0.45rem;
+    border-radius: 5px;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .acc-body {
+    padding: 0.1rem 1.1rem 1.1rem;
+    border-top: 1px solid rgba(45, 156, 219, 0.1);
+  }
+  .acc-body > :first-child { margin-top: 0.75rem; }
+  .acc-body h3 { margin-top: 1rem; }
+  .acc-body ul { margin-bottom: 0.25rem; }
+  .acc--danger { --accent: var(--color-critical); }
+  .acc--warn { --accent: var(--neon-orange); }
+  .acc--ok { --accent: var(--color-success); }
+
+  /* Cabecera estándar de página de código */
+  .code-page { gap: 1.25rem; }
+  .code-head {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-left: 1rem;
+    border-left: 4px solid var(--accent, var(--color-primary));
+  }
+  .code-head .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent, var(--color-primary));
+  }
+  .code-head h1 { text-align: left; margin: 0; }
+  .code-head p { margin: 0; color: rgba(228, 239, 248, 0.62); font-size: 0.92rem; max-width: 72ch; }
+  .calc-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 0.6rem;
+  }
+  .calc-row .btn-glow { width: 100%; }
+  .callout {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.07);
+    font-size: 0.9rem;
+  }
+  .callout--danger { border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.07); }
+  .callout b { color: var(--neon-glow); }
+  .kv-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .kv-table th, .kv-table td { padding: 0.45rem 0.6rem; border-bottom: 1px solid rgba(45, 156, 219, 0.1); text-align: left; vertical-align: top; }
+  .kv-table th { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-subtitle); font-weight: 600; }
+  .kv-table td:first-child { font-family: var(--font-display); font-weight: 600; white-space: nowrap; }
+  .table-scroll { width: 100%; overflow-x: auto; }
 </style>

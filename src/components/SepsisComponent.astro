@@ -1,40 +1,45 @@
 ---
 import sepsisData from "../collections/sepsis.json";
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
 import QsofaComponent from "./calculators/QsofaComponent.vue";
-const data = sepsisData;
+import News2Component from "./calculators/News2Component.vue";
+import IndiceShocKComponent from "./calculators/IndiceShocKComponent.vue";
+
+const d = sepsisData.codigo_sepsis;
+const q = d.criterios_inclusion.qSOFA;
 ---
 
+<div class="container code-page">
+  <CodeHead id="sepsis" intro="Identificación precoz, paquete de la primera hora y criterios de shock séptico (Surviving Sepsis Campaign 2021)." />
 
-<div class="container">
-  <h1>Código Sepsis</h1>
-
-  <div class="grid">
-    <button class="btn" onclick="modal_criterios.showModal()">Criterios de Inclusión (qSOFA)</button>
-    <button class="btn" onclick="modal_evaluacion.showModal()">Evaluación Inicial</button>
+  <div class="calc-row">
+    <QsofaComponent client:visible />
+    <News2Component client:visible />
+    <IndiceShocKComponent client:visible />
   </div>
 
-  <div class="scale-btn">
-    <QsofaComponent client:load></QsofaComponent>
+  <div class="acc-list">
+    <Acc title="Criterios de activación (qSOFA)" open tone="ok">
+      <p><strong>Umbral:</strong> {q.umbral}</p>
+      <ul>{q.criterios.map((c) => <li>{c}</li>)}</ul>
+      <p class="note">{d.criterios_inclusion.nota}</p>
+    </Acc>
+
+    <Acc title="Manejo inicial · primera hora" open tone="danger" count={d.manejo_inicial.length}>
+      <ul>{d.manejo_inicial.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Definiciones (Sepsis-3)" count={d.definiciones.length}>
+      <ul>{d.definiciones.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Evaluación inicial · datos a transmitir" count={d.evaluacion_inicial.items.length}>
+      <ul>{d.evaluacion_inicial.items.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
   </div>
 </div>
 
-<dialog id="modal_criterios">
-  <h2>Criterios de Inclusión (qSOFA)</h2>
-  <h3>Umbral: {data.codigo_infarto.criterios_inclusion.qSOFA.umbral}</h3>
-  <ul>
-    {data.codigo_infarto.criterios_inclusion.qSOFA.criterios.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_evaluacion">
-  <h2>Evaluación Inicial</h2>
-  <ul>
-    {data.codigo_infarto.evaluacion_inicial.items.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
+<style>
+  .note { font-size: 0.84rem; color: rgba(228, 239, 248, 0.6); font-style: italic; }
+</style>

@@ -6,7 +6,7 @@
       <span class="search-icon" aria-hidden="true">⌕</span>
       <input
         v-model="search"
-        placeholder="Buscar fármaco..."
+        placeholder="Buscar por nombre, marca o indicación…"
         class="search-input"
         type="text"
         autocomplete="off"
@@ -115,6 +115,7 @@
       </div>
 
       <form method="dialog" class="modal-footer">
+        <a v-if="selected" class="btn" :href="`/escalas/perfusiones?f=${encodeURIComponent(selected.nombre)}`">Calcular perfusión</a>
         <button class="btn">Cerrar</button>
       </form>
     </dialog>
@@ -142,10 +143,25 @@ const sortedFarmacos = computed(() =>
   [...medicamentos].sort((a, b) => a.nombre.toLowerCase().localeCompare(b.nombre.toLowerCase()))
 )
 
+const norm = (t) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const indexed = computed(() =>
+  sortedFarmacos.value.map((f) => ({
+    f,
+    name: norm(f.nombre),
+    extra: norm([...(f.marcas || []), ...(f.indicaciones || [])].join(' ')),
+  })),
+);
+// Coincidencia por nombre (prioridad: empieza por > contiene) y después por marca o indicación
 const filteredFarmacos = computed(() => {
-  const term = search.value.toLowerCase().trim();
+  const term = norm(search.value.trim());
   if (!term) return sortedFarmacos.value;
-  return sortedFarmacos.value.filter(f => f.nombre.toLowerCase().startsWith(term));
+  const starts = [], contains = [], other = [];
+  for (const x of indexed.value) {
+    if (x.name.startsWith(term)) starts.push(x.f);
+    else if (x.name.includes(term)) contains.push(x.f);
+    else if (x.extra.includes(term)) other.push(x.f);
+  }
+  return [...starts, ...contains, ...other];
 });
 
 const openModal = (f) => {
@@ -169,10 +185,7 @@ const dosisRows = computed(() => {
       let text = (idx >= 0 ? raw.slice(idx + 1) : raw).trim();
       const isPed = /pedi/i.test(label);
       const empty = !text || PLACEHOLDER.test(text);
-      // La pediátrica se muestra siempre (es un campo estándar); el resto se
-      // oculta si viene vacío/placeholder.
-      if (empty && !isPed) return null;
-      if (empty) text = 'No especificada';
+      if (empty) return null;
       return { label: label || 'Dosis', text, isPed, empty };
     })
     .filter(Boolean);
@@ -503,6 +516,8 @@ const dosisRows = computed(() => {
   padding: 1rem 2rem 1.5rem;
   display: flex;
   justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   border-top: 1px solid rgba(45, 156, 219, 0.1);
 }
 

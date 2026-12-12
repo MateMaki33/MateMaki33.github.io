@@ -1,72 +1,96 @@
 {
   "codigo_infarto": {
     "criterios_inclusion": [
-      "Elevación ST >1mm en 2 o mas derivaciones contiguas excepto V2-V3",
-      "En V2-V3 ST mayor o igual a 2.5mm varon MENOR de 40 años",
-      "En V2-V3 ST mayor o igual a 2mm varon MAYOR de 40 años",
-      "En V2-V3 ST mayor o igual a 1.5mm MUJER",
-      "BCRIHH",
-      "Ritmo marcapasos u otra que impida interpretar ECG",
-      "DEPRESIÓN ST generalizada mayor o igual a 1mm en 8 derivacionnes con ELEVACIÓN en AVR y/o V1 sugiere tronco común o isquemia grave de 3 vasos",
-      "DEPRESIÓN ST aislada mayor o igual a 0.5mm en V1-V3 con ELEVACIÓN en posteriores V7-V9"
+      "Dolor torácico o equivalente isquémico de < 12 h con ECG compatible",
+      "Elevación ST ≥ 1 mm en ≥ 2 derivaciones contiguas (excepto V2–V3)",
+      "V2–V3: ≥ 2,5 mm varón < 40 años · ≥ 2 mm varón ≥ 40 años · ≥ 1,5 mm mujer",
+      "IAM posterior: descenso ST ≥ 0,5 mm en V1–V3 con elevación ≥ 0,5 mm en V7–V9",
+      "VD: elevación ST ≥ 0,5 mm en V3R–V4R (≥ 1 mm en varón < 30 años)",
+      "BRIHH, BRDHH o ritmo de marcapasos con clínica de isquemia en curso",
+      "Descenso ST ≥ 1 mm en ≥ 8 derivaciones con elevación en aVR y/o V1: tronco común o enfermedad de 3 vasos",
+      "Muy alto riesgo aun sin elevación ST: inestabilidad hemodinámica o shock, dolor refractario, arritmias malignas o PCR recuperada, complicación mecánica, insuficiencia cardiaca aguda"
     ],
     "evaluacion_inicial": {
       "items": [
-        "Antecedentes personales (AP)",
-        "Inicio y tipo de dolor, EVA",
-        "ECG",
-        "Constantes, Glucemia",
-        "Situación actual",
-        "Dolor actual",
+        "Antecedentes personales (AP) y alergias",
+        "Inicio, tipo de dolor y EVA",
+        "ECG de 12 derivaciones en < 10 min (+ V3R–V4R y V7–V9 si inferior o sospecha posterior)",
+        "Constantes, glucemia",
         "Clase Killip",
-        "Medicación administrada"
+        "Tratamiento antiagregante o anticoagulante previo",
+        "Medicación administrada y hora"
       ]
     },
     "estrategias_de_reperfusion_madrid": {
       "items": [
-        "Angioplastia primaria si tiempo estimado a paso de la guia < 120 min",
-        "Fibrinolisis"
+        "Angioplastia primaria si el tiempo estimado diagnóstico → paso de guía es < 120 min",
+        "Fibrinólisis en < 10 min desde el diagnóstico si no es posible la angioplastia en < 120 min y la evolución es < 12 h",
+        "Tras fibrinólisis: traslado a centro con hemodinámica (rescate si fracasa; coronariografía en 2–24 h si es eficaz)"
       ],
       "preparacion": [
-        "Aspirina 300-500 mg masticado o IV",
-        "Ticagrelol 180mg o Prasugrel 60mg de elección",
-        "Clopidogrel 600mg si riesgo de sangrado o contraidiocación de anteriores",
-        "La anticoagulación la dejamos para el centro donde usarán su protocolo"
+        "AAS 150–300 mg VO (masticado) o 75–250 mg IV",
+        "Inhibidor P2Y12 según protocolo del centro receptor: prasugrel 60 mg o ticagrelor 180 mg; clopidogrel 600 mg si alto riesgo hemorrágico o contraindicación de los anteriores",
+        "La anticoagulación la administra el centro receptor según su protocolo"
       ]
     },
-
     "fibrinolisis": {
       "contraindicaciones": [
-        "1. Hemorragia activa de cualquier localización",
-        "2. Antecedentes de hemorragia, cirugía u otra afectación crónica intracraneal",
-        "3. Accidente vascular cerebral hemorrágico y no hemorrágico previo",
-        "4. Cirugía mayor o traumatismo importante en las últimas 4 semanas",
-        "5. Punción reciente de un vaso no compresible",
-        "6. Sospecha de disección aórtica asociada",
-        "7. Ulcus activo sintomático",
-        "8. Embarazo o puerperio inmediato (<1 semana)",
-        "9. Hipertensión arterial no controlada con medicación iv (180/110 mm de Hg)",
-        "10. Maniobras de resucitación cardiopulmonar traumáticas o prolongadas, traumatismo craneoencefálico o inyección intramuscular en los últimos 7 días",
-        "11. Insuficiencia hepática o renal grave",
-        "12. Trastorno de la coagulación conocido o tratamiento con dicumarínicos",
-        "13. Retinopatía proliferativa grave conocida",
-        "14. Sospecha de consumo reciente de cocaína"
+        "Hemorragia activa de cualquier localización",
+        "Antecedentes de hemorragia, cirugía u otra afectación crónica intracraneal",
+        "Accidente vascular cerebral hemorrágico y no hemorrágico previo",
+        "Cirugía mayor o traumatismo importante en las últimas 4 semanas",
+        "Punción reciente de un vaso no compresible",
+        "Sospecha de disección aórtica asociada",
+        "Ulcus activo sintomático",
+        "Embarazo o puerperio inmediato (<1 semana)",
+        "Hipertensión arterial no controlada con medicación iv (180/110 mm de Hg)",
+        "Maniobras de resucitación cardiopulmonar traumáticas o prolongadas, traumatismo craneoencefálico o inyección intramuscular en los últimos 7 días",
+        "Insuficiencia hepática o renal grave",
+        "Trastorno de la coagulación conocido o tratamiento con dicumarínicos",
+        "Retinopatía proliferativa grave conocida",
+        "Sospecha de consumo reciente de cocaína"
       ],
       "tratamiento": [
-        "Tratamiento fibrinolítico: tenecteplasa (TNK) bolo único intravenoso en 10 segundos según peso del paciente:",
-        "≤ 60 Kg -> 30 mg",
-        "61-69 Kg -> 35 mg",
-        "70-79 Kg -> 40 mg",
-        "80-89 Kg -> 45 mg",
-        "≥ 90 Kg -> 50 mg"
+        "Tenecteplasa (TNK) bolo IV único en 10 s, según peso:",
+        "< 60 kg → 30 mg (6.000 U)",
+        "60–69 kg → 35 mg (7.000 U)",
+        "70–79 kg → 40 mg (8.000 U)",
+        "80–89 kg → 45 mg (9.000 U)",
+        "≥ 90 kg → 50 mg (10.000 U)",
+        "≥ 75 años: media dosis de TNK"
       ],
       "tratamiento_coadyuvante": [
-        "1. Aspirina 300-500 mg masticada o intravenosa",
-        "2. Clopidogrel 300 mg si < 75 años, 75 mg si ≥ 75 años",
-        "3. Enoxaparina:",
-        "   - 30 mg iv en bolo + 1 mg/Kg subcutáneo si < 75 años",
-        "   - No bolo + 0.75 mg/Kg subcutáneo si ≥ 75 años"
+        "AAS 150–300 mg VO o 75–250 mg IV",
+        "Clopidogrel 300 mg si < 75 años · 75 mg si ≥ 75 años",
+        "Enoxaparina < 75 años: 30 mg IV en bolo + a los 15 min 1 mg/kg SC (máx. 100 mg las 2 primeras dosis)",
+        "Enoxaparina ≥ 75 años: sin bolo IV, 0,75 mg/kg SC (máx. 75 mg las 2 primeras dosis)",
+        "Insuficiencia renal (FGe < 30): enoxaparina 1 mg/kg SC cada 24 h"
       ]
-    }
+    },
+    "killip": [
+      {
+        "clase": "I",
+        "desc": "Sin signos de insuficiencia cardiaca"
+      },
+      {
+        "clase": "II",
+        "desc": "Crepitantes basales, 3.er ruido, ingurgitación yugular"
+      },
+      {
+        "clase": "III",
+        "desc": "Edema agudo de pulmón"
+      },
+      {
+        "clase": "IV",
+        "desc": "Shock cardiogénico (TAS < 90 mmHg, hipoperfusión)"
+      }
+    ],
+    "manejo_inicial": [
+      "Monitorización continua y desfibrilador accesible",
+      "O₂ solo si SatO₂ < 90 %",
+      "Nitroglicerina SL si dolor y TAS > 90 mmHg (evitar en IAM de VD, inhibidores de PDE-5 < 48 h o bradicardia)",
+      "Analgesia: cloruro mórfico 2–4 mg IV o fentanilo, titulado",
+      "Antieméticos si precisa"
+    ]
   }
 }

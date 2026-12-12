@@ -1,96 +1,99 @@
 <template>
-  <div v-if="standalone" class="calc-page">
-    <h1>Escala Madrid Direct</h1>
-    <p class="calc-hint">Referencia — el clínico calcula la puntuación total.</p>
-
-    <div v-for="(item, index) in escalaItems.slice(0, 5)" :key="index" class="md-item">
-      <span class="md-label">{{ item.nombre }}</span>
-      <ul>
-        <li v-for="p in item.puntos" :key="p.valor">{{ p.descripcion }} — {{ p.valor }}</li>
-      </ul>
+  <CalcShell
+    title="Escala Madrid-DIRECT"
+    subtitle="Predicción de oclusión de gran vaso en Código Ictus para decidir traslado directo a centro con trombectomía."
+    tag="Ictus"
+    trigger-label="Madrid-DIRECT"
+    :standalone="standalone"
+    @reset="reset"
+  >
+    <div class="crit-list">
+      <CheckTile
+        v-for="(item, i) in items"
+        :key="item.nombre"
+        v-model="sel[i]"
+        :label="item.nombre"
+        :sub="sel[i] ? item.puntos[1].descripcion : item.puntos[0].descripcion"
+        points="+1"
+        tone="warn"
+      />
     </div>
 
-    <div class="md-item">
-      <span class="md-label">Penalizaciones</span>
-      <ul>
-        <li>TAS 180-189 mmHg — −1</li>
-        <li>TAS 190-199 mmHg — −2</li>
-        <li>TAS 200-209 mmHg — −3</li>
-        <li>TAS &gt;209 mmHg — −4</li>
-        <li>Edad &gt;85 años — −1 por cada año por encima de 85</li>
-      </ul>
+    <div class="grid2">
+      <NumField v-model="tas" label="TA sistólica" unit="mmHg" :min="60" :max="280" :step="5" :badge="penTas ? `−${penTas}` : 0" />
+      <NumField v-model="edad" label="Edad" unit="años" :min="18" :max="110" :badge="penEdad ? `−${penEdad}` : 0" />
     </div>
 
-    <div class="md-item">
-      <span class="md-label">Interpretación</span>
+    <template #result>
+      <ResultPanel
+        :value="total"
+        label="Madrid-DIRECT"
+        :interpretation="accion"
+        :detail="`Base ${base} · TAS −${penTas} · edad −${penEdad}`"
+        :severity="total >= 2 ? 'severe' : 'mild'"
+      />
+    </template>
+
+    <template #info>
+      <h3>Penalizaciones</h3>
       <ul>
-        <li v-for="i in interpretacionPuntos" :key="i.rango">{{ i.rango }} → {{ i.accion }}</li>
+        <li>TAS 180–189 −1 · 190–199 −2 · 200–209 −3 · ≥ 210 −4</li>
+        <li>Edad: −1 por cada año por encima de 85</li>
       </ul>
-    </div>
-  </div>
-
-  <div v-else class="grid">
-    <button class="btn-glow" @click="openModal">Escala Madrid Direct</button>
-
-    <dialog ref="modal">
-      <h2>Escala Madrid Direct</h2>
-      <p class="calc-hint">Referencia — el clínico calcula la puntuación total.</p>
-
-      <div v-for="(item, index) in escalaItems.slice(0, 5)" :key="index" class="md-item">
-        <span class="md-label">{{ item.nombre }}</span>
-        <ul>
-          <li v-for="p in item.puntos" :key="p.valor">{{ p.descripcion }} — {{ p.valor }}</li>
-        </ul>
-      </div>
-
-      <div class="md-item">
-        <span class="md-label">Penalizaciones</span>
-        <ul>
-          <li>TAS 180-189 mmHg — −1</li>
-          <li>TAS 190-199 mmHg — −2</li>
-          <li>TAS 200-209 mmHg — −3</li>
-          <li>TAS &gt;209 mmHg — −4</li>
-          <li>Edad &gt;85 años — −1 por cada año por encima de 85</li>
-        </ul>
-      </div>
-
-      <div class="md-item">
-        <span class="md-label">Interpretación</span>
-        <ul>
-          <li v-for="i in interpretacionPuntos" :key="i.rango">{{ i.rango }} → {{ i.accion }}</li>
-        </ul>
-      </div>
-
-      <button class="btn-glow" @click="closeModal">Cerrar</button>
-    </dialog>
-  </div>
+      <h3>Interpretación</h3>
+      <ul>
+        <li v-for="i in interpretacion" :key="i.rango">{{ i.rango }} → {{ i.accion }}</li>
+      </ul>
+    </template>
+  </CalcShell>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import ictusData from '../../collections/ictus.json'
+<script setup lang="ts">
+import { computed, reactive, ref } from 'vue';
+import CalcShell from '../calc/CalcShell.vue';
+import CheckTile from '../calc/CheckTile.vue';
+import NumField from '../calc/NumField.vue';
+import ResultPanel from '../calc/ResultPanel.vue';
+import ictusData from '../../collections/ictus.json';
 
-defineProps({
-  standalone: { type: Boolean, default: false },
-})
+defineProps<{ standalone?: boolean }>();
 
-const modal = ref(null)
-const escalaItems = ictusData.codigo_ictus.evaluacion_inicial.escala_madrid_direct.items
-const interpretacionPuntos = ictusData.codigo_ictus.evaluacion_inicial.escala_madrid_direct.interpretacion_puntuacion
+const md = ictusData.codigo_ictus.evaluacion_inicial.escala_madrid_direct;
+const items = md.items.slice(0, 5) as { nombre: string; puntos: { valor: number; descripcion: string }[] }[];
+const interpretacion = md.interpretacion_puntuacion;
 
-const openModal = () => modal.value?.showModal()
-const closeModal = () => modal.value?.close()
+const sel = reactive<boolean[]>(items.map(() => false));
+const tas = ref<number | null>(null);
+const edad = ref<number | null>(null);
+
+const base = computed(() => sel.filter(Boolean).length);
+const penTas = computed(() => {
+  const t = tas.value ?? 0;
+  if (t >= 210) return 4;
+  if (t >= 200) return 3;
+  if (t >= 190) return 2;
+  if (t >= 180) return 1;
+  return 0;
+});
+const penEdad = computed(() => (edad.value && edad.value > 85 ? Math.floor(edad.value - 85) : 0));
+const total = computed(() => base.value - penTas.value - penEdad.value);
+
+const accion = computed(() =>
+  total.value >= 2 ? interpretacion[1].accion : interpretacion[0].accion,
+);
+
+
+function reset() {
+  sel.forEach((_, i) => (sel[i] = false));
+  tas.value = edad.value = null;
+}
 </script>
 
 <style scoped>
-.md-item { margin-bottom: 0.8rem; }
-.md-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-subtitle);
+.crit-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.9rem;
 }
-.calc-page { max-width: 640px; margin: 0 auto; }
 </style>

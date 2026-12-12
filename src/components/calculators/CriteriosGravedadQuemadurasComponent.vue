@@ -20,7 +20,7 @@
 
       <p class="cgq-note">
         Para el cálculo de la superficie quemada en niños, usa la calculadora
-        <strong>SCQ Pediátrica · Lund-Browder</strong>.
+        <a href="/escalas/scq-pediatrica">% SCQ · Lund-Browder</a>.
       </p>
 
       <form method="dialog">

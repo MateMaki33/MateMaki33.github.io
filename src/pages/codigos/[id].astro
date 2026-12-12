@@ -12,12 +12,13 @@ import EcmoRcpComponent from '../../components/EcmoRcpComponent.astro';
 import codigos from '../../data/codigos';
 
 export const getStaticPaths = () =>
-  codigos.map(({ id }) => ({ params: { id } }));
+  codigos.map((codigo) => ({ params: { id: codigo.id }, props: { codigo } }));
 
 const { id } = Astro.params;
+const { codigo } = Astro.props;
 ---
 
-<Layout>
+<Layout title={`Código ${codigo.label}`}>
   {id === 'ictus'     && <IctusComponent />}
   {id === 'infarto'   && <InfartoComponent />}
   {id === 'donante'   && <DonanteComponent />}

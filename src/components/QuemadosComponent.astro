@@ -1,232 +1,96 @@
 ---
 import quemadosData from "../collections/quemados.json";
 import { Image } from "astro:assets";
-import myImage from "../assets/wallace.png";
+import wallace from "../assets/wallace.png";
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
 import ParcklandComponent from "./calculators/ParcklandComponent.vue";
 import SuperficieQuemadaPediatricaComponent from "./calculators/SuperficieQuemadaPediatricaComponent.vue";
 import CriteriosGravedadQuemadurasComponent from "./calculators/CriteriosGravedadQuemadurasComponent.vue";
 
-const data = quemadosData;
+const q = quemadosData.QUEMADOS;
+const grav = q.Criterios_de_gravedad;
 ---
 
-<div class="container">
-  <header class="page-head">
-    <span class="eyebrow">Madrid 112 · CAM</span>
-    <h1>Quemados</h1>
-    <div class="page-divider"></div>
-  </header>
+<div class="container code-page">
+  <CodeHead id="quemados" title="Gran Quemado" intro="Valoración de superficie y profundidad, fluidoterapia y criterios de traslado a Unidad de Grandes Quemados." />
 
-  <!-- ═══ EVALUACIÓN ═══ -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">Evaluación</span>
-      <h2>Anamnesis &amp; criterios</h2>
-    </div>
-    <div class="btn-grid">
-      <button class="btn" onclick="modal_hospitales.showModal()">Hospitales</button>
-      <button class="btn" onclick="modal_anamnesis.showModal()">Anamnesis</button>
-      <button class="btn" onclick="modal_criterios.showModal()">Criterios de ingreso UGQ</button>
-      <button class="btn" onclick="modal_otros_criterios.showModal()">Otros criterios ingreso</button>
-      <button class="btn" onclick="modal_formula.showModal()">Fórmula de Parkland</button>
-      <CriteriosGravedadQuemadurasComponent client:load label="Criterios de Gravedad" />
-    </div>
-  </section>
+  <div class="calc-row">
+    <SuperficieQuemadaPediatricaComponent client:visible />
+    <ParcklandComponent client:visible />
+    <CriteriosGravedadQuemadurasComponent client:visible label="Criterios de gravedad (ABA)" />
+  </div>
 
-  <!-- ═══ ADULTO · SUPERFICIE Y FLUIDOS ═══ -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">Reanimación · Adulto</span>
-      <h2>Superficie quemada &amp; fluidoterapia</h2>
-    </div>
+  <div class="acc-list">
+    <Acc title="Manejo inicial" open tone="danger" count={q.Manejo_inicial.length}>
+      <ul>{q.Manejo_inicial.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
 
-    <div class="tools-row">
-      <figure class="ref-figure">
-        <Image
-          src={myImage}
-          alt="Regla de los 9 de Wallace"
-          width="300"
-          height="400"
-        />
-        <figcaption>Regla de los 9 · Wallace</figcaption>
-      </figure>
+    <Acc title="Criterios de ingreso en Unidad de Quemados" open tone="ok" count={q.Criterios_de_ingreso_unidad_de_QUEMADOS.length}>
+      <ul>{q.Criterios_de_ingreso_unidad_de_QUEMADOS.map((c) => <li>{c}</li>)}</ul>
+      <h3>Otros criterios</h3>
+      <ul>{q.Otros_criterios_de_ingreso.map((c) => <li>{c}</li>)}</ul>
+      <p><strong>Hospitales:</strong> {q.Hospitales.join(' · ')}</p>
+    </Acc>
 
-      <div class="tools-calcs">
-        <ParcklandComponent client:load></ParcklandComponent>
+    <Acc title="Fluidoterapia" tone="warn" tag="Fórmulas">
+      <p class="formula">{q.Formula_de_Parkland.Formula}</p>
+      <ul>{q.Formula_de_Parkland.Administracion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title={grav.titulo}>
+      <div class="grav-grid">
+        {grav.categorias.map((c) => (
+          <div class={`grav grav-${c.color}`}>
+            <h3>{c.nombre}</h3>
+            <ul>{c.criterios.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
       </div>
-    </div>
-  </section>
+    </Acc>
 
-  <!-- ═══ PEDIÁTRICO ═══ -->
-  <section class="section panel ped-panel">
-    <div class="section-head">
-      <span class="eyebrow">
-        <span class="ped-badge">PED</span> Población pediátrica
-      </span>
-      <h2>Quemaduras en el niño</h2>
-      <p class="section-note">
-        La quemadura pediátrica es un tipo de trauma. Valora también el
-        <a href="/codigos/trauma">trauma pediátrico</a> (ITP, código PPT, constantes vitales y SRI).
-      </p>
-    </div>
+    <Acc title="Regla de los 9 (Wallace)" tag="Adulto">
+      <div class="wallace">
+        <Image src={wallace} alt="Regla de los 9 de Wallace" width="300" height="400" />
+        <ul>
+          <li>Cabeza y cuello: 9 %</li>
+          <li>Cada miembro superior: 9 %</li>
+          <li>Tronco anterior: 18 % · posterior: 18 %</li>
+          <li>Cada miembro inferior: 18 %</li>
+          <li>Periné: 1 %</li>
+          <li>Palma del paciente con dedos ≈ 1 %</li>
+          <li>En niños usar Lund-Browder (cabeza proporcionalmente mayor)</li>
+        </ul>
+      </div>
+    </Acc>
 
-    <div class="btn-grid">
-      <SuperficieQuemadaPediatricaComponent client:load></SuperficieQuemadaPediatricaComponent>
-      <CriteriosGravedadQuemadurasComponent client:load label="Criterios de Gravedad" />
-    </div>
-  </section>
+    <Acc title="Anamnesis">
+      <h3>Aspectos a evaluar</h3>
+      <ul>{q.Anamnesis.Aspectos_a_evaluar.map((c) => <li>{c}</li>)}</ul>
+      <h3>Agente causal</h3>
+      <ul>{q.Anamnesis.Agente_causal.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+  </div>
+
+  <p class="ped-note">
+    La quemadura pediátrica es un trauma: valora también el <a href="/codigos/trauma#pediatrico">módulo de trauma pediátrico</a> (ITP, código PPT, dosis por peso).
+  </p>
 </div>
 
 <style>
-  /* Pediatric module — distinct amber-accented panel (mirrors Trauma) */
-  .ped-panel {
-    --accent: var(--neon-orange);
-    gap: 1.5rem;
-    border-color: rgba(245, 158, 11, 0.28);
-    background:
-      linear-gradient(180deg, rgba(245, 158, 11, 0.05), transparent 55%),
-      var(--color-card-bg);
-  }
-  .ped-badge {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 0.66rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #1a1206;
-    background: var(--neon-orange);
-    padding: 0.1rem 0.4rem;
-    border-radius: 4px;
-    margin-right: 0.35rem;
-    box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
-  }
-  .ped-panel .section-note a {
-    color: var(--neon-orange);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .tools-row {
-    display: grid;
-    grid-template-columns: minmax(220px, 320px) 1fr;
-    gap: 1.25rem;
-    align-items: start;
-    width: 100%;
-  }
-
-  .ref-figure {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.85rem;
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-  }
-  .ref-figure :global(img) {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-  }
-  .ref-figure figcaption {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-subtitle);
-    text-align: center;
-  }
-
-  .tools-calcs {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  /* Stretch the calculator trigger buttons to fill the column */
-  .tools-calcs :global(.calc-wrapper),
-  .tools-calcs :global(.grid) { width: 100%; }
-  .tools-calcs :global(.btn-glow) { width: 100%; }
-
-  @media (max-width: 680px) {
-    .tools-row { grid-template-columns: 1fr; }
-    .ref-figure { max-width: 320px; margin-inline: auto; }
-  }
+  .formula { font-family: var(--font-mono); color: var(--neon-glow); font-size: 0.9rem; }
+  .grav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .grav { border-radius: 10px; padding: 0.6rem 0.85rem; border: 1px solid; }
+  .grav h3 { margin: 0.2rem 0; }
+  .grav-success { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.05); }
+  .grav-success h3 { color: #34d399; }
+  .grav-orange { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.05); }
+  .grav-orange h3 { color: var(--neon-glow); }
+  .grav-critical { border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.05); }
+  .grav-critical h3 { color: #f87171; }
+  .wallace { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 1.25rem; align-items: start; margin-top: 0.75rem; }
+  .wallace :global(img) { width: 100%; height: auto; border-radius: 8px; }
+  @media (max-width: 560px) { .wallace { grid-template-columns: 1fr; } .wallace :global(img) { max-width: 240px; margin: 0 auto; } }
+  .ped-note { font-size: 0.88rem; color: rgba(228, 239, 248, 0.6); width: 100%; }
+  .ped-note a { color: var(--neon-orange); text-decoration: underline; }
 </style>
-
-<dialog id="modal_hospitales">
-  <h2>Hospitales</h2>
-  <ul>
-    {data.QUEMADOS.Hospitales.map((hospital) => <li>{hospital}</li>)}
-  </ul>
-  <form method="dialog">
-    <button class="btn btn-close">Cerrar</button>
-  </form>
-</dialog>
-
-<dialog id="modal_anamnesis">
-  <h2>Anamnesis</h2>
-  <h3>Aspectos a evaluar</h3>
-  <ul>
-    {
-      data.QUEMADOS.Anamnesis.Aspectos_a_evaluar.map((aspecto) => (
-        <li>{aspecto}</li>
-      ))
-    }
-  </ul>
-  <h3>Agente causal</h3>
-  <ul>
-    {data.QUEMADOS.Anamnesis.Agente_causal.map((agente) => <li>{agente}</li>)}
-  </ul>
-  <form method="dialog">
-    <button class="btn btn-close">Cerrar</button>
-  </form>
-</dialog>
-
-<dialog id="modal_criterios">
-  <h2>Criterios de ingreso unidad de QUEMADOS</h2>
-  <ul>
-    {
-      data.QUEMADOS.Criterios_de_ingreso_unidad_de_QUEMADOS.map((criterio) => (
-        <li>{criterio}</li>
-      ))
-    }
-  </ul>
-  <form method="dialog">
-    <button class="btn btn-close">Cerrar</button>
-  </form>
-</dialog>
-
-<dialog id="modal_otros_criterios">
-  <h2>Otros criterios de ingreso</h2>
-  <ul>
-    {
-      data.QUEMADOS.Otros_criterios_de_ingreso.map((criterio) => (
-        <li>{criterio}</li>
-      ))
-    }
-  </ul>
-  <form method="dialog">
-    <button class="btn btn-close">Cerrar</button>
-  </form>
-</dialog>
-
-<dialog id="modal_formula">
-  <h2>Fórmula de Parkland</h2>
-  <p style="color: var(--neon-glow);">
-    {data.QUEMADOS.Formula_de_Parkland.Formula}
-  </p>
-  <h3>Administración</h3>
-  <ul>
-    {
-      data.QUEMADOS.Formula_de_Parkland.Administracion.map((item) => (
-        <li>{item}</li>
-      ))
-    }
-  </ul>
-  <form method="dialog">
-    <button class="btn btn-close">Cerrar</button>
-  </form>
-</dialog>

@@ -1,9 +1,9 @@
 {
   "codigo_ictus": {
     "criterios_exclusion": [
-      "Tiempo evolución >24h",
-      "Enfermedad grave",
-      "Gran dependiente",
+      "Tiempo de evolución > 24 h",
+      "Enfermedad grave o terminal",
+      "Gran dependiente (Rankin ≥ 4)",
       "Demencia moderada o superior"
     ],
     "evaluacion_inicial": {
@@ -117,15 +117,37 @@
         ],
         "interpretacion_puntuacion": [
           {
-            "rango": "0-1",
-            "accion": "Traslado a unidad de ictus más cercana"
+            "rango": "≤ 1",
+            "accion": "Traslado a la unidad de ictus más cercana"
           },
           {
-            "rango": "2-5",
-            "accion": "Traslado directo a hospital de guardia para TM"
+            "rango": "≥ 2",
+            "accion": "Traslado directo a hospital de guardia para trombectomía mecánica"
           }
         ]
       }
-    }
+    },
+    "criterios_activacion": [
+      "Déficit neurológico focal de inicio brusco (Madrid-DIRECT, Cincinnati o RACE positivos)",
+      "Inicio de síntomas o última vez visto asintomático < 24 h (incluye ictus del despertar y hora desconocida)",
+      "Situación basal independiente o con dependencia leve",
+      "Sin criterios de exclusión"
+    ],
+    "manejo_prehospitalario": [
+      "Hora de inicio o última vez visto bien (LKW): dato crítico. Anotar teléfono del testigo/familiar",
+      "Glucemia capilar: tratar si < 60 mg/dl. No usar sueros glucosados",
+      "TA: no tratar salvo > 220/120 mmHg (> 185/110 si candidato a trombólisis). Descensos suaves (labetalol o urapidilo)",
+      "SatO₂ objetivo ≥ 94 %: O₂ solo si hipoxemia",
+      "Temperatura: tratar si > 37,5 °C",
+      "Cabecero 0–30°, dieta absoluta, vía venosa en brazo no parético con SSF",
+      "Evitar inyecciones intramusculares y punciones arteriales",
+      "Anotar anticoagulante y hora de la última dosis",
+      "ECG: descartar FA y SCA asociados"
+    ],
+    "tratamiento_hospitalario": [
+      "Trombólisis IV hasta 4,5 h (más allá con neuroimagen de selección): tenecteplasa 0,25 mg/kg bolo (máx. 25 mg) o alteplasa 0,9 mg/kg (máx. 90 mg)",
+      "Trombectomía mecánica en oclusión de gran vaso hasta 24 h con selección por imagen",
+      "Por eso Madrid-DIRECT ≥ 2 → traslado directo a centro con trombectomía de guardia"
+    ]
   }
 }

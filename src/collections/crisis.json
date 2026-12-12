@@ -1,44 +1,74 @@
 {
   "codigo_crisis": {
     "criterios_inclusion": [
-        "Estatus con afectación del nivel de consciencia",
-        "Estatus en < 16 años",
-        "Estatus no convulsivo",
-        "Crisis en acúmulo",
-        "Déficit neurológico post ictal",
-        "Primera crisis en < 1 mes de vida"
-
+      "Estatus con afectación del nivel de consciencia",
+      "Estatus en < 16 años",
+      "Estatus no convulsivo",
+      "Crisis en acúmulo",
+      "Déficit neurológico post ictal",
+      "Primera crisis en < 1 mes de vida"
     ],
-    "criterios_exclusion":[
-        "Grán dependiente Rankin 3-4",
-        "En programa de cuidados paliativos"
+    "criterios_exclusion": [
+      "Gran dependiente (Rankin 3–4)",
+      "En programa de cuidados paliativos"
     ],
     "traslado": {
-        "hospitales_pediatricos":[
-            "Gregorio Marañón",
-            "La Paz",
-            "Niño Jesus",
-            "Ramón y Cajal",
-            "Clínico San Carlos",
-            "12 de Octubre"
-
-        ],
-        "hospitales":[
-
-            "Gregorio Marañón",
-            "La Paz",
-            "Niño Jesus",
-            "Ramón y Cajal",
-            "Clínico San Carlos",
-            "12 de Octubre",
-            "Puerta de Hierro",
-            "La Princesa",
-            "Universitario de Getafe",
-            "Fundación Jiménez Díaz",
-            "Rey Juan Carlos"
-
+      "hospitales_pediatricos": [
+        "Gregorio Marañón",
+        "La Paz",
+        "Niño Jesus",
+        "Ramón y Cajal",
+        "Clínico San Carlos",
+        "12 de Octubre"
+      ],
+      "hospitales": [
+        "Gregorio Marañón",
+        "La Paz",
+        "Niño Jesus",
+        "Ramón y Cajal",
+        "Clínico San Carlos",
+        "12 de Octubre",
+        "Puerta de Hierro",
+        "La Princesa",
+        "Universitario de Getafe",
+        "Fundación Jiménez Díaz",
+        "Rey Juan Carlos"
+      ]
+    },
+    "manejo_estatus": {
+      "fase_1": {
+        "titulo": "0–5 min · estabilización",
+        "items": [
+          "ABC, O₂, monitorización, glucemia capilar (tratar si < 60 mg/dl: glucosa 50 % IV / 10 % en niños)",
+          "Hora de inicio de la crisis",
+          "Vía venosa (no retrasar benzodiacepina si no hay acceso)"
         ]
+      },
+      "fase_2": {
+        "titulo": "5–20 min · benzodiacepina (repetible 1 vez)",
+        "items": [
+          "Midazolam IM: 10 mg si > 40 kg · 5 mg si 13–40 kg",
+          "Midazolam IN/bucal: 0,3 mg/kg (máx. 10 mg)",
+          "Diazepam IV: 0,15–0,2 mg/kg (máx. 10 mg/dosis)",
+          "Lorazepam IV (si disponible): 0,1 mg/kg (máx. 4 mg/dosis)"
+        ]
+      },
+      "fase_3": {
+        "titulo": "20–40 min · segunda línea (una de ellas)",
+        "items": [
+          "Levetiracetam: 60 mg/kg IV (máx. 4.500 mg) en 10–15 min",
+          "Ácido valproico: 40 mg/kg IV (máx. 3.000 mg) en 10 min · evitar en hepatopatía, embarazo y < 2 años",
+          "Fenitoína / fosfenitoína: 20 mg/kg (EF) IV (máx. 1.500 mg) · monitorizar ECG y TA"
+        ]
+      },
+      "fase_4": {
+        "titulo": "> 40 min · estatus refractario",
+        "items": [
+          "Valorar IOT y sedación (propofol, midazolam o ketamina en perfusión)",
+          "Traslado a centro con UCI y EEG"
+        ]
+      },
+      "fuente": "Guía AES 2016 · ESETT"
     }
-    
   }
 }

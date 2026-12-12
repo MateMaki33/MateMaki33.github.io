@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="cmd" :class="{ 'cmd--active': open }">
     <div class="cmd-field">
       <span class="cmd-icon" aria-hidden="true">⌕</span>
@@ -7,7 +7,7 @@
         v-model="query"
         class="cmd-input"
         type="text"
-        placeholder="Buscar código, escala o fármaco…"
+        placeholder="Buscar código, calculadora, fármaco…"
         autocomplete="off"
         spellcheck="false"
         role="combobox"
@@ -33,7 +33,7 @@
         :aria-selected="i === active"
         @mouseenter="active = i"
       >
-        <a :href="r.url" class="cmd-link" @click="open = false">
+        <a :href="r.url" class="cmd-link" @click="onPick">
           <span class="cmd-tag" :style="{ '--tag': r.color }">{{ r.tagLabel }}</span>
           <span class="cmd-main">
             <span class="cmd-label" v-html="r.highlight"></span>
@@ -47,12 +47,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { navigate } from 'astro:transitions/client';
 import codigos from '../data/codigos';
+import { TOOLS } from '../data/tools';
 import escalas from '../data/escalas';
 import medicamentos from '../collections/medicamentos_normalizados.json';
 
-type Kind = 'codigo' | 'escala' | 'farmaco';
+type Kind = 'codigo' | 'escala' | 'farmaco' | 'tool';
 interface Entry {
   kind: Kind;
   tagLabel: string;
@@ -67,7 +69,14 @@ const TAGS: Record<Kind, { label: string; color: string }> = {
   codigo:  { label: 'Código',  color: '#56ccf2' },
   escala:  { label: 'Escala',  color: '#a78bfa' },
   farmaco: { label: 'Fármaco', color: '#34d399' },
+  tool:    { label: 'Herramienta', color: '#fbbf24' },
 };
+
+const props = withDefaults(defineProps<{ globalKey?: boolean; autofocus?: boolean }>(), {
+  globalKey: true,
+  autofocus: false,
+});
+const emit = defineEmits<{ (e: 'navigate'): void }>();
 
 const norm = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -83,14 +92,23 @@ const index: Entry[] = [
     url: `/codigos/${c.id}`,
     haystack: norm(`codigo ${c.label} ${c.system ?? ''} ${c.desc ?? ''}`),
   })),
+  ...TOOLS.map((t) => ({
+    kind: 'tool' as const,
+    tagLabel: t.tag,
+    color: TAGS.tool.color,
+    label: t.label,
+    sub: t.desc,
+    url: t.href,
+    haystack: norm(`${t.label} ${t.tag} ${t.desc} ${t.keywords ?? ''}`),
+  })),
   ...escalas.map((e) => ({
     kind: 'escala' as const,
-    tagLabel: TAGS.escala.label,
+    tagLabel: `Calculadora · ${e.grupo}`,
     color: TAGS.escala.color,
     label: e.label,
-    sub: 'Escala / calculadora',
+    sub: e.desc,
     url: `/escalas/${e.id}`,
-    haystack: norm(`escala ${e.label}`),
+    haystack: norm(`calculadora escala ${e.label} ${e.grupo} ${e.desc} ${e.keywords ?? ''}`),
   })),
   ...(medicamentos as Array<{ nombre: string; marcas?: string[] }>).map((m) => ({
     kind: 'farmaco' as const,
@@ -107,6 +125,7 @@ const query = ref('');
 const active = ref(0);
 const open = ref(false);
 const input = ref<HTMLInputElement | null>(null);
+watch(query, () => (active.value = 0));
 
 const results = computed<(Entry & { highlight: string })[]>(() => {
   const q = norm(query.value.trim());
@@ -149,7 +168,14 @@ function move(dir: number) {
 
 function go(r?: Entry) {
   if (!r) return;
-  window.location.href = r.url;
+  emit('navigate');
+  open.value = false;
+  navigate(r.url);
+}
+
+function onPick() {
+  open.value = false;
+  emit('navigate');
 }
 
 function clear() {
@@ -161,6 +187,7 @@ function clear() {
 
 // Reset highlight to top whenever the query changes length meaningfully
 function onGlobalKey(e: KeyboardEvent) {
+  if (!props.globalKey) return;
   if (e.key === '/' && document.activeElement !== input.value) {
     const tag = (document.activeElement as HTMLElement | null)?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -171,7 +198,10 @@ function onGlobalKey(e: KeyboardEvent) {
 
 onMounted(() => {
   document.addEventListener('keydown', onGlobalKey);
+  if (props.autofocus) input.value?.focus();
 });
+
+defineExpose({ focus: () => input.value?.focus(), clear });
 onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKey));
 </script>
 

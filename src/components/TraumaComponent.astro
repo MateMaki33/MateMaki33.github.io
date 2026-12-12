@@ -13,99 +13,135 @@ const hospitales = traumaData.codigo_trauma.hospitales_activacion;
 const valoracion = traumaData.valoracion_primaria;
 const ped = pedData.trauma_pediatrico;
 const chuleta = ped.chuleta_farmacos;
+const manejo = traumaData.manejo_inicial;
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
+import GlasgowComponent from "./calculators/GlasgowComponent.vue";
+import PediatriaComponent from "./calculators/PediatriaComponent.vue";
 ---
 
-<div class="container">
-  <header class="page-head">
-    <span class="eyebrow">Madrid 112 · CAM</span>
-    <h1>Código Trauma</h1>
-    <div class="page-divider"></div>
-  </header>
+<div class="container code-page">
+  <CodeHead id="trauma" title="Código Trauma" intro="Activación, manejo xABCDE, escalas de gravedad y módulo de trauma pediátrico." />
 
-  <!-- ═══ ACTIVACIÓN Y DESTINO ═══ -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">Activación</span>
-      <h2>Código &amp; destino</h2>
-    </div>
-    <div class="btn-grid">
-      <button onclick="modal_activacion.showModal()" class="btn">Criterios de Activación</button>
-      <button onclick="modal_hospitales.showModal()" class="btn">Hospitales</button>
-      <button onclick="modal_paciente.showModal()" class="btn">Paciente / Incidente</button>
-    </div>
-  </section>
+  <div class="calc-row">
+    <IndiceShocKComponent client:visible />
+    <TraumaScoreComponent client:visible />
+    <GlasgowComponent client:visible />
+  </div>
 
-  <!-- ═══ VALORACIÓN PRIMARIA ═══ -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">Valoración primaria</span>
-      <h2>Exploración ABCDE</h2>
-    </div>
-    <div class="btn-grid">
-      <button onclick="modal_respiratorio.showModal()" class="btn">Respiratorio</button>
-      <button onclick="modal_circulatorio.showModal()" class="btn">Circulatorio</button>
-      <button onclick="modal_neuro.showModal()" class="btn">Neurológico</button>
-      <button onclick="modal_lesiones.showModal()" class="btn">Lesiones</button>
-      <button onclick="modal_farmacos.showModal()" class="btn">Fármacos y Vías</button>
-      <button onclick="modal_protocolos.showModal()" class="btn">Protocolos / Escalas</button>
-    </div>
-  </section>
+  <div class="acc-list">
+    <Acc title="Criterios de activación" open tone="ok">
+      <div class="subsection">
+    <h3>Signos Vitales</h3>
+    <ul>
+      {activacion.signos_vitales.map(s => <li><strong>{s.parametro}:</strong> {s.valor}</li>)}
+    </ul>
+  </div>
+  <div class="subsection">
+    <h3>Lesiones</h3>
+    <ul>
+      {activacion.lesiones.map(l => <li>{l}</li>)}
+    </ul>
+  </div>
+  <div class="subsection">
+    <h3>Mecanismos de Lesión</h3>
+    <ul>
+      {activacion.mecanismos_lesion.map(m => <li>{m}</li>)}
+    </ul>
+  </div>
+  <div class="subsection">
+    <h3>Factores de Riesgo</h3>
+    <ul>
+      {activacion.factores_riesgo.map(f => <li>{f}</li>)}
+    </ul>
+  </div>
+    </Acc>
 
-  <!-- ═══ ESCALAS ═══ -->
-  <section class="section">
-    <div class="section-head">
-      <span class="eyebrow">Escalas</span>
-      <h2>Calculadoras de gravedad</h2>
-    </div>
-    <div class="btn-grid">
-      <IndiceShocKComponent client:load></IndiceShocKComponent>
-      <TraumaScoreComponent client:load></TraumaScoreComponent>
-    </div>
-  </section>
+    <Acc title="Manejo inicial · xABCDE" open tone="danger">
+      <div class="xabcde">
+        {manejo.map((m) => (
+          <div class="xab">
+            <span class="xab-letter">{m.letra}</span>
+            <div>
+              <h3>{m.titulo}</h3>
+              <ul>{m.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Acc>
+
+    <Acc title="Hospitales de activación" count={hospitales.length}>
+      <ul class="cols">{hospitales.map((h) => <li>{h}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Registro de valoración primaria" tag="Checklist">
+      <div class="check-grid">
+        <div><h3>Paciente / incidente</h3><ul>{valoracion.paciente_incidente.tipo_incidente.map((t) => <li>{t}</li>)}</ul></div>
+        <div><h3>Vía aérea</h3><ul>{valoracion.via_aerea.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Ventilación</h3><ul>{valoracion.ventilación.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Circulatorio</h3><ul><li>{valoracion.circulatorio.constantes}</li>{valoracion.circulatorio.signos.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Neurológico</h3><ul>{valoracion.neurologico.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Lesiones</h3><ul><li>{valoracion.lesiones.localizacion}</li><li><a href="/codigos/quemados">{valoracion.lesiones.quemados}</a></li>{valoracion.lesiones.tipo_lesion.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Dispositivos</h3><ul>{valoracion.farmacos_vias.dispositivos.map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Vías y fármacos</h3><ul>{[...valoracion.farmacos_vias.vias, ...valoracion.farmacos_vias.Farmacos].map((v) => <li>{v}</li>)}</ul></div>
+        <div><h3>Protocolos</h3><ul>{valoracion.protocolos_especificos.map((v) => <li>{v}</li>)}<li>{valoracion.indice_shock}</li></ul></div>
+      </div>
+    </Acc>
+  </div>
 
   <!-- ═══ TRAUMA PEDIÁTRICO ═══ -->
-  <section class="section panel ped-panel">
+  <section class="section panel ped-panel" id="pediatrico">
     <div class="section-head">
-      <span class="eyebrow">
-        <span class="ped-badge">PED</span> Población pediátrica
-      </span>
+      <span class="eyebrow"><span class="ped-badge">PED</span> Población pediátrica</span>
       <h2>Trauma pediátrico</h2>
       <p class="section-note">{ped.intro}</p>
     </div>
 
-    <div class="ped-block">
-      <h3 class="ped-block-title">Activación &amp; transferencia</h3>
-      <div class="btn-grid">
-        <CodigoPptComponent client:load />
-        <PrealertaAtmisterComponent client:load />
-        <button class="btn" onclick="modal_ped_constantes.showModal()">Constantes Vitales</button>
-        <button class="btn" onclick="modal_ped_sri.showModal()">SRI · Intubación</button>
-        <CriteriosGravedadQuemadurasComponent client:load label="Gravedad Quemaduras" />
-      </div>
+    <div class="calc-row">
+      <CodigoPptComponent client:visible />
+      <IndiceTraumaPediatricoComponent client:visible />
+      <PediatriaComponent client:visible />
+      <PrealertaAtmisterComponent client:visible />
+      <SuperficieQuemadaPediatricaComponent client:visible />
+      <CriteriosGravedadQuemadurasComponent client:visible label="Gravedad quemaduras" />
     </div>
 
-    <div class="ped-block">
-      <h3 class="ped-block-title">Fármacos &amp; dosis</h3>
-      <div class="btn-grid">
-        <button class="btn btn-chuleta" onclick="modal_ped_chuleta.showModal()">💉 Chuleta de Fármacos</button>
+    <div class="acc-list">
+      <Acc title="Chuleta de fármacos" tone="warn" tag="Dosis">
+        <p class="nota">{chuleta.nota}</p>
+
+  {chuleta.grupos.map((g) => (
+    <div class="chuleta-grupo">
+      <div class="chuleta-grupo-head">
+        <h3>{g.titulo}</h3>
+        {g.extra && <span class="chuleta-extra">{g.extra}</span>}
+      </div>
+      <div class="chuleta-cards">
+        {g.farmacos.map((f) => (
+          <div class="chuleta-card">
+            <div class="cc-top">
+              <span class="cc-name">{f.nombre}</span>
+              <span class="cc-pres">{f.presentacion}</span>
+            </div>
+            <div class="cc-dose">{f.dosis}</div>
+            {f.dilucion && (
+              <div class="cc-row"><span class="cc-key">Dilución</span><span>{f.dilucion}</span></div>
+            )}
+            {f.uso && (
+              <div class="cc-row"><span class="cc-key">Uso</span><span>{f.uso}</span></div>
+            )}
+            {f.truco && (
+              <div class="cc-truco"><span class="cc-truco-tag">Truco</span>{f.truco}</div>
+            )}
+          </div>
+        ))}
       </div>
     </div>
-
-    <div class="ped-block">
-      <h3 class="ped-block-title">Escalas pediátricas</h3>
-      <div class="btn-grid">
-        <IndiceTraumaPediatricoComponent client:load />
-        <SuperficieQuemadaPediatricaComponent client:load />
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<!-- ═══ Modales Trauma Pediátrico ═══ -->
-<dialog id="modal_ped_constantes">
-  <h2>{ped.constantes.titulo}</h2>
-  <div class="table-wrap">
+  ))}
+      </Acc>
+      <Acc title={ped.constantes.titulo}>
+        <div class="table-wrap">
     <table class="ped-table">
       <thead>
         <tr>{ped.constantes.cabeceras.map((c) => <th>{c}</th>)}</tr>
@@ -122,12 +158,9 @@ const chuleta = ped.chuleta_farmacos;
     </table>
   </div>
   <p class="nota">{ped.constantes.nota}</p>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_ped_sri">
-  <h2>{ped.sri.titulo}</h2>
-  <h3>Sedantes</h3>
+      </Acc>
+      <Acc title={ped.sri.titulo}>
+        <h3>Sedantes</h3>
   <div class="table-wrap">
     <table class="ped-table">
       <thead>
@@ -161,44 +194,10 @@ const chuleta = ped.chuleta_farmacos;
       </tbody>
     </table>
   </div>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_ped_chuleta" class="chuleta-modal">
-  <h2>{chuleta.titulo}</h2>
-  <p class="nota">{chuleta.nota}</p>
-
-  {chuleta.grupos.map((g) => (
-    <div class="chuleta-grupo">
-      <div class="chuleta-grupo-head">
-        <h3>{g.titulo}</h3>
-        {g.extra && <span class="chuleta-extra">{g.extra}</span>}
-      </div>
-      <div class="chuleta-cards">
-        {g.farmacos.map((f) => (
-          <div class="chuleta-card">
-            <div class="cc-top">
-              <span class="cc-name">{f.nombre}</span>
-              <span class="cc-pres">{f.presentacion}</span>
-            </div>
-            <div class="cc-dose">{f.dosis}</div>
-            {f.dilucion && (
-              <div class="cc-row"><span class="cc-key">Dilución</span><span>{f.dilucion}</span></div>
-            )}
-            {f.uso && (
-              <div class="cc-row"><span class="cc-key">Uso</span><span>{f.uso}</span></div>
-            )}
-            {f.truco && (
-              <div class="cc-truco"><span class="cc-truco-tag">Truco</span>{f.truco}</div>
-            )}
-          </div>
-        ))}
-      </div>
+      </Acc>
     </div>
-  ))}
-
-  <form method="dialog" class="chuleta-foot"><button class="btn">Cerrar</button></form>
-</dialog>
+  </section>
+</div>
 
 <style>
   /* Pediatric module — distinct amber-accented panel */
@@ -429,105 +428,17 @@ const chuleta = ped.chuleta_farmacos;
   }
 
   .chuleta-foot { margin-top: 1.5rem; display: flex; justify-content: center; }
+
+  .xabcde { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+  .xab { display: flex; gap: 0.85rem; align-items: flex-start; }
+  .xab-letter {
+    flex-shrink: 0; width: 38px; height: 38px; display: grid; place-items: center;
+    border-radius: 9px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem;
+    color: #fff; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5);
+  }
+  .xab h3 { margin: 0.35rem 0 0; }
+  .xab ul { margin-top: 0.2rem; }
+  .cols { columns: 2 220px; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.25rem 1rem; }
+  .ped-panel .acc { box-shadow: none; }
 </style>
-
-<!-- Modales -->
-<dialog id="modal_activacion">
-  <h2>Criterios de Activación</h2>
-  <div class="subsection">
-    <h3>Signos Vitales</h3>
-    <ul>
-      {activacion.signos_vitales.map(s => <li><strong>{s.parametro}:</strong> {s.valor}</li>)}
-    </ul>
-  </div>
-  <div class="subsection">
-    <h3>Lesiones</h3>
-    <ul>
-      {activacion.lesiones.map(l => <li>{l}</li>)}
-    </ul>
-  </div>
-  <div class="subsection">
-    <h3>Mecanismos de Lesión</h3>
-    <ul>
-      {activacion.mecanismos_lesion.map(m => <li>{m}</li>)}
-    </ul>
-  </div>
-  <div class="subsection">
-    <h3>Factores de Riesgo</h3>
-    <ul>
-      {activacion.factores_riesgo.map(f => <li>{f}</li>)}
-    </ul>
-  </div>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_hospitales">
-  <h2>Hospitales</h2>
-  <ul>{hospitales.map(h => <li>{h}</li>)}</ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_paciente">
-  <h2>Paciente / Incidente</h2>
-  <ul>
-    <li>{valoracion.paciente_incidente.edad}</li>
-    <li>{valoracion.paciente_incidente.sexo}</li>
-    {valoracion.paciente_incidente.tipo_incidente.map(t => <li>{t}</li>)}
-  </ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_respiratorio">
-  <h2>Respiratorio</h2>
-  <h3>Vía aérea</h3>
-  <ul>{valoracion.via_aerea.map(v => <li>{v}</li>)}</ul>
-  <h3>Ventilación</h3>
-  <ul>{valoracion.ventilación.map(v => <li>{v}</li>)}</ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_circulatorio">
-  <h2>Circulatorio</h2>
-  <ul>
-    <li>{valoracion.circulatorio.constantes}</li>
-    {valoracion.circulatorio.signos.map(s => <li>{s}</li>)}
-  </ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_neuro">
-  <h2>Neurológico</h2>
-  <ul>{valoracion.neurologico.map(n => <li>{n}</li>)}</ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_lesiones">
-  <h2>Lesiones</h2>
-  <ul>
-    <li>{valoracion.lesiones.localizacion}</li>
-    <li><a href="/quemados">{valoracion.lesiones.quemados}</a></li>
-    {valoracion.lesiones.tipo_lesion.map(t => <li>{t}</li>)}
-  </ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_farmacos">
-  <h2>Fármacos y Vías</h2>
-  <h3>Dispositivos</h3>
-  <ul>{valoracion.farmacos_vias.dispositivos.map(d => <li>{d}</li>)}</ul>
-  <h3>Vías</h3>
-  <ul>{valoracion.farmacos_vias.vias.map(v => <li>{v}</li>)}</ul>
-  <h3>Fármacos</h3>
-  <ul>{valoracion.farmacos_vias.Farmacos.map(f => <li>{f}</li>)}</ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_protocolos">
-  <h2>Protocolos / Escalas</h2>
-  <ul>
-    {valoracion.protocolos_especificos.map(p => <li>{p}</li>)}
-    <li>{valoracion.trauma_score}</li>
-    <li>{valoracion.indice_shock}</li>
-  </ul>
-  <form method="dialog"><button class="btn">Cerrar</button></form>
-</dialog>

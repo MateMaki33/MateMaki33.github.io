@@ -1,49 +1,60 @@
 <template>
-  <div v-if="standalone" class="calc-page">
-    <h1>qSOFA</h1>
-    <p class="calc-hint">Referencia — suma 1 punto por cada criterio presente. El cálculo lo realiza el clínico.</p>
+  <CalcShell
+    title="qSOFA"
+    subtitle="Cribado rápido de mal pronóstico en sospecha de infección (Sepsis-3)."
+    tag="Sepsis"
+    trigger-label="qSOFA"
+    :standalone="standalone"
+    @reset="reset"
+  >
+    <div class="crit-list">
+      <CheckTile v-model="fr" label="Frecuencia respiratoria ≥ 22 rpm" points="+1" />
+      <CheckTile v-model="tas" label="TA sistólica ≤ 100 mmHg" points="+1" />
+      <CheckTile v-model="mental" label="Alteración del nivel de consciencia" sub="GCS < 15 / confusión aguda" points="+1" />
+    </div>
 
-    <ul>
-      <li>Frecuencia respiratoria ≥ 22 rpm — 1 punto</li>
-      <li>Tensión arterial sistólica ≤ 100 mmHg — 1 punto</li>
-      <li>Glasgow &lt; 15 — 1 punto</li>
-    </ul>
+    <template #result>
+      <ResultPanel
+        :value="score"
+        suffix="/3"
+        label="qSOFA"
+        :interpretation="interp"
+        :severity="score >= 2 ? 'severe' : score === 1 ? 'moderate' : 'mild'"
+      />
+    </template>
 
-    <p class="calc-hint">Puntuación ≥ 2 → mayor riesgo de mal pronóstico; valorar sepsis según criterio clínico.</p>
-  </div>
-
-  <div v-else class="grid">
-    <button class="btn-glow" @click="openModal">qSOFA</button>
-
-    <dialog ref="modal">
-      <h2>qSOFA</h2>
-      <p class="calc-hint">Referencia — suma 1 punto por cada criterio presente. El cálculo lo realiza el clínico.</p>
-
+    <template #info>
+      <h3>A tener en cuenta</h3>
       <ul>
-        <li>Frecuencia respiratoria ≥ 22 rpm — 1 punto</li>
-        <li>Tensión arterial sistólica ≤ 100 mmHg — 1 punto</li>
-        <li>Glasgow &lt; 15 — 1 punto</li>
+        <li>≥ 2 puntos con sospecha de infección → alto riesgo de mala evolución: activar Código Sepsis</li>
+        <li>La Surviving Sepsis Campaign 2021 desaconseja usar qSOFA como <em>única</em> herramienta de cribado: es poco sensible. Un qSOFA bajo no descarta sepsis</li>
+        <li>Complementar con <a href="/escalas/news2">NEWS2</a> (≥ 5 riesgo medio-alto) y lactato si está disponible</li>
       </ul>
-
-      <p class="calc-hint">Puntuación ≥ 2 → mayor riesgo de mal pronóstico; valorar sepsis según criterio clínico.</p>
-
-      <button class="btn-glow" @click="closeModal">Cerrar</button>
-    </dialog>
-  </div>
+    </template>
+  </CalcShell>
 </template>
 
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import CalcShell from '../calc/CalcShell.vue';
+import CheckTile from '../calc/CheckTile.vue';
+import ResultPanel from '../calc/ResultPanel.vue';
 
-defineProps({
-  standalone: { type: Boolean, default: false },
-})
+defineProps<{ standalone?: boolean }>();
 
-const modal = ref(null)
-const openModal = () => modal.value?.showModal()
-const closeModal = () => modal.value?.close()
+const fr = ref(false);
+const tas = ref(false);
+const mental = ref(false);
+
+const score = computed(() => +fr.value + +tas.value + +mental.value);
+const interp = computed(() =>
+  score.value >= 2 ? 'Positivo · alto riesgo' : score.value === 1 ? 'Negativo · vigilar' : 'Negativo',
+);
+function reset() {
+  fr.value = tas.value = mental.value = false;
+}
 </script>
 
 <style scoped>
-.calc-page { max-width: 640px; margin: 0 auto; }
+.crit-list { display: flex; flex-direction: column; gap: 0.5rem; }
 </style>

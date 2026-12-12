@@ -1,5 +1,10 @@
 {
-  "codigo_infarto": {
+  "codigo_sepsis": {
+    "definiciones": [
+      "Sepsis: disfunción orgánica potencialmente mortal causada por una respuesta desregulada a la infección (Sepsis-3)",
+      "Disfunción orgánica: aumento ≥ 2 puntos en la escala SOFA",
+      "Shock séptico: necesidad de vasopresores para TAM ≥ 65 mmHg y lactato > 2 mmol/l pese a reposición adecuada de volumen"
+    ],
     "criterios_inclusion": {
       "qSOFA": {
         "umbral": "Mayor o igual a 2 puntos",
@@ -8,20 +13,29 @@
           "Alteración glasgow",
           "TA sistólica menor o igual a 100 mmHg"
         ]
-      }
+      },
+      "nota": "qSOFA tiene baja sensibilidad: la Surviving Sepsis Campaign 2021 desaconseja usarlo como única herramienta de cribado. Complementar con NEWS2 ≥ 5 y lactato."
     },
     "evaluacion_inicial": {
       "items": [
-        "Filiación",
-        "Antecedentes personales (AP)",
+        "Filiación y antecedentes (inmunosupresión, dispositivos, cirugía reciente)",
         "Situación basal",
         "Inicio de síntomas",
-        "Constantes",
+        "Constantes completas: TA, TAM, FC, FR, SatO₂, Tª, glucemia, nivel de consciencia",
         "Sospecha del foco",
-        "Escala qSOFA",
-        "Tratamiento aplicado",
+        "qSOFA y NEWS2",
+        "Lactato capilar si está disponible",
+        "Tratamiento aplicado y hora",
         "Necesidad de IOT"
       ]
-    }
+    },
+    "manejo_inicial": [
+      "Antibiótico de amplio espectro en la primera hora si shock o sepsis probable (hemocultivos antes si no retrasa)",
+      "Cristaloides balanceados (Ringer lactato) 30 ml/kg en las 3 primeras horas si hipotensión o lactato ≥ 4 mmol/l, en bolos de 250–500 ml reevaluando",
+      "Noradrenalina si TAM < 65 mmHg pese a volumen; puede iniciarse por vía periférica",
+      "Objetivo TAM ≥ 65 mmHg y SatO₂ 94–98 %",
+      "Control del foco y preaviso al hospital",
+      "Reevaluar perfusión: relleno capilar, nivel de consciencia, diuresis"
+    ]
   }
 }

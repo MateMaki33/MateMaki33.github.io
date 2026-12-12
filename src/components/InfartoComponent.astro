@@ -1,54 +1,53 @@
 ---
 import infartoData from "../collections/infarto.json";
-import SpecialButtonComponent from "./buttons/SpecialButtonComponent.astro";
-const data = infartoData;
+import Acc from "./ui/Acc.astro";
+import CodeHead from "./ui/CodeHead.astro";
+
+const d = infartoData.codigo_infarto;
+const fib = d.fibrinolisis;
 ---
 
-<div class="container">
-  <h1>Código Infarto</h1>
+<div class="container code-page">
+  <CodeHead id="infarto" intro="SCACEST: criterios ECG, estrategia de reperfusión en Madrid y fibrinólisis prehospitalaria (ESC 2023)." />
 
-  <div class="grid">
-    <button class="btn" onclick="modal_criterios.showModal(); modal_criterios.scrollTop = 0;">Criterios de Inclusión</button>
-    <button class="btn" onclick="modal_evaluacion.showModal(); modal_evaluacion.scrollTop = 0;">Evaluación Inicial</button>
-    <button class="btn" onclick="modal_estrategias.showModal(); modal_estrategias.scrollTop = 0;">Reperfusión</button>
-    <SpecialButtonComponent data={data.codigo_infarto.fibrinolisis} title="Fibrinolisis"></SpecialButtonComponent>
-    
+  <div class="callout">
+    <b>Objetivo:</b> ECG en &lt; 10 min · angioplastia primaria si diagnóstico → guía &lt; 120 min; si no, fibrinólisis en &lt; 10 min.
+  </div>
+
+  <div class="acc-list">
+    <Acc title="Criterios de activación (ECG)" open tone="ok" count={d.criterios_inclusion.length}>
+      <ul>{d.criterios_inclusion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Manejo inicial" open count={d.manejo_inicial.length}>
+      <ul>{d.manejo_inicial.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Reperfusión y antiagregación" open tone="warn">
+      <ul>{d.estrategias_de_reperfusion_madrid.items.map((c) => <li>{c}</li>)}</ul>
+      <h3>Preparación</h3>
+      <ul>{d.estrategias_de_reperfusion_madrid.preparacion.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Fibrinólisis" tone="danger" tag="TNK">
+      <h3>Dosis de tenecteplasa</h3>
+      <ul>{fib.tratamiento.map((c) => <li>{c}</li>)}</ul>
+      <h3>Tratamiento coadyuvante</h3>
+      <ul>{fib.tratamiento_coadyuvante.map((c) => <li>{c}</li>)}</ul>
+      <h3>Contraindicaciones</h3>
+      <ul>{fib.contraindicaciones.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
+
+    <Acc title="Clasificación Killip" tag="Escala">
+      <table class="kv-table">
+        <tbody>
+          {d.killip.map((k) => <tr><td>Killip {k.clase}</td><td>{k.desc}</td></tr>)}
+        </tbody>
+      </table>
+    </Acc>
+
+    <Acc title="Evaluación inicial · datos a transmitir" count={d.evaluacion_inicial.items.length}>
+      <ul>{d.evaluacion_inicial.items.map((c) => <li>{c}</li>)}</ul>
+    </Acc>
   </div>
 </div>
-
-<dialog id="modal_criterios">
-  <h2>Criterios de Inclusión</h2>
-  <ul>
-    {data.codigo_infarto.criterios_inclusion.map(c => (
-      <li>{c}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_evaluacion">
-  <h2>Evaluación Inicial</h2>
-  <ul>
-    {data.codigo_infarto.evaluacion_inicial.items.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
-
-<dialog id="modal_estrategias">
-  <h2>Estrategias de reperfusión</h2>
-  <ul>
-    {data.codigo_infarto.estrategias_de_reperfusion_madrid.items.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <h2>Preparación</h2>
-
-   <ul>
-    {data.codigo_infarto.estrategias_de_reperfusion_madrid.preparacion.map(item => (
-      <li>{item}</li>
-    ))}
-  </ul>
-  <form method="dialog"><button class="btn btn-close">Cerrar</button></form>
-</dialog>
