@@ -12,6 +12,9 @@
           class="nf-input"
           type="number"
           inputmode="decimal"
+          autocomplete="off"
+          :aria-invalid="outOfRange || undefined"
+          :aria-describedby="outOfRange ? `${id}-msg` : undefined"
           :min="min"
           :max="max"
           :step="step"
@@ -34,7 +37,7 @@
         @click="emit('update:modelValue', p)"
       >{{ p }}</button>
     </div>
-    <p v-if="outOfRange" class="nf-msg">Valor fuera de rango habitual ({{ min }}–{{ max }}{{ unit ? ' ' + unit : '' }}) · comprobar</p>
+    <p v-if="outOfRange" :id="`${id}-msg`" class="nf-msg">Valor fuera de rango habitual ({{ min }}–{{ max }}{{ unit ? ' ' + unit : '' }}) · comprobar</p>
     <p v-else-if="hint" class="nf-hint">{{ hint }}</p>
   </div>
 </template>

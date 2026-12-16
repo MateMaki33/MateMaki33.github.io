@@ -94,7 +94,7 @@ const year = new Date().getFullYear();
       const KEY = 'mr-recent-v1';
       function track() {
         const p = location.pathname.replace(/\/$/, '');
-        if (!p || p === '' || p === '/' || p === '/404') return;
+        if (!p || p === '' || p === '/' || p === '/404' || p === '/registro') return; // el registro no deja rastro
         const title = document.title.split(' · ')[0];
         try {
           const list: { p: string; t: string }[] = JSON.parse(localStorage.getItem(KEY) || '[]');

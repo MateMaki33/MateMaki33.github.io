@@ -55,6 +55,7 @@ import CheckTile from '../calc/CheckTile.vue';
 import NumField from '../calc/NumField.vue';
 import ResultPanel from '../calc/ResultPanel.vue';
 import ictusData from '../../collections/ictus.json';
+import { madridDirect, madridDirectPenEdad, madridDirectPenTas } from '../../utils/escalas';
 
 defineProps<{ standalone?: boolean }>();
 
@@ -67,16 +68,9 @@ const tas = ref<number | null>(null);
 const edad = ref<number | null>(null);
 
 const base = computed(() => sel.filter(Boolean).length);
-const penTas = computed(() => {
-  const t = tas.value ?? 0;
-  if (t >= 210) return 4;
-  if (t >= 200) return 3;
-  if (t >= 190) return 2;
-  if (t >= 180) return 1;
-  return 0;
-});
-const penEdad = computed(() => (edad.value && edad.value > 85 ? Math.floor(edad.value - 85) : 0));
-const total = computed(() => base.value - penTas.value - penEdad.value);
+const penTas = computed(() => madridDirectPenTas(tas.value));
+const penEdad = computed(() => madridDirectPenEdad(edad.value));
+const total = computed(() => madridDirect(base.value, tas.value, edad.value));
 
 const accion = computed(() =>
   total.value >= 2 ? interpretacion[1].accion : interpretacion[0].accion,

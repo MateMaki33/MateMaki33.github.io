@@ -2,6 +2,7 @@
 import codigos from '../data/codigos';
 import escalas, { GRUPOS } from '../data/escalas';
 import { TOOLS } from '../data/tools';
+import { REGISTRO } from '../data/registro/seccion';
 import CommandSearch from './CommandSearch.vue';
 
 // Inline line-icons (stroke = currentColor) keyed by codigo.icon
@@ -95,6 +96,24 @@ const ICONS: Record<string, string> = {
           </div>
         </div>
       ))}
+    </div>
+  </section>
+
+  <!-- ═══ REGISTRO (apartado propio) ═══ -->
+  <section class="section dash-section" id="registro">
+    <div class="section-head" style="--accent:#34d399">
+      <span class="eyebrow">Centro coordinador</span>
+      <h2>Registro de alertas y traslados</h2>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card" href={REGISTRO.href}>
+        <span class="tool-ico" set:html={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1ZM8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 11h8M8 15h5"/></svg>`} />
+        <span class="tool-text">
+          <span class="tool-tag">Traslado · Alerta</span>
+          <span class="tool-label">{REGISTRO.titulo}</span>
+          <span class="tool-desc">{REGISTRO.desc}</span>
+        </span>
+      </a>
     </div>
   </section>
 

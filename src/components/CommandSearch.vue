@@ -51,6 +51,7 @@ import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { navigate } from 'astro:transitions/client';
 import codigos from '../data/codigos';
 import { TOOLS } from '../data/tools';
+import { REGISTRO } from '../data/registro/seccion';
 import escalas from '../data/escalas';
 import medicamentos from '../collections/medicamentos_normalizados.json';
 
@@ -92,6 +93,15 @@ const index: Entry[] = [
     url: `/codigos/${c.id}`,
     haystack: norm(`codigo ${c.label} ${c.system ?? ''} ${c.desc ?? ''}`),
   })),
+  {
+    kind: 'tool' as const,
+    tagLabel: 'Registro',
+    color: '#34d399',
+    label: REGISTRO.titulo,
+    sub: REGISTRO.desc,
+    url: REGISTRO.href,
+    haystack: norm(`registro ${REGISTRO.titulo} ${REGISTRO.desc} ${REGISTRO.keywords}`),
+  },
   ...TOOLS.map((t) => ({
     kind: 'tool' as const,
     tagLabel: t.tag,

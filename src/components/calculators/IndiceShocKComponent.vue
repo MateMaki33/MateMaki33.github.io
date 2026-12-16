@@ -47,6 +47,7 @@ import CalcShell from '../calc/CalcShell.vue';
 import NumField from '../calc/NumField.vue';
 import OptionGroup from '../calc/OptionGroup.vue';
 import ResultPanel from '../calc/ResultPanel.vue';
+import { indiceShock } from '../../utils/escalas';
 
 defineProps<{ standalone?: boolean }>();
 
@@ -62,7 +63,7 @@ const SIPA: Record<string, number> = { '4-6': 1.22, '7-12': 1.0, '13-16': 0.9 };
 const fc = ref<number | null>(null);
 const tas = ref<number | null>(null);
 
-const si = computed(() => (fc.value && tas.value ? fc.value / tas.value : null));
+const si = computed(() => indiceShock(fc.value, tas.value));
 
 const interp = computed(() => {
   const v = si.value;

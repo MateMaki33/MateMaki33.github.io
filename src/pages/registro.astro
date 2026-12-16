@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RegistroForm from '../components/registro/RegistroForm.vue';
+---
+
+<Layout title="Registro de alertas y traslados">
+  <div class="registro-page">
+    <RegistroForm client:load />
+  </div>
+</Layout>
+
+<style>
+  /* Más ancho que .container: tres columnas a la vista sin desplazarse. */
+  .registro-page { width: 100%; padding: 0.75rem clamp(0.6rem, 2vw, 1.5rem); }
+</style>

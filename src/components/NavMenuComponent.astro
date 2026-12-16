@@ -2,10 +2,11 @@
 import codigos from '../data/codigos';
 import escalas, { GRUPOS } from '../data/escalas';
 import { TOOLS } from '../data/tools';
+import { REGISTRO } from '../data/registro/seccion';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
-const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/escalas') ? 'escalas' : TOOLS.some((t) => isActive(t.href)) ? 'tools' : '';
+const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/escalas') ? 'escalas' : isActive(REGISTRO.href) ? 'registro' : TOOLS.some((t) => isActive(t.href)) ? 'tools' : '';
 ---
 
 <style>
@@ -545,6 +546,12 @@ const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/esca
           <li><a href={href} aria-current={isActive(href) ? 'page' : undefined}>{label}</a></li>
         ))}
       </ul>
+    </li>
+
+    <li>
+      <a href={REGISTRO.href} class="nav-btn" class:list={[{ current: section === 'registro' }]} aria-current={section === 'registro' ? 'page' : undefined}>
+        {REGISTRO.label}
+      </a>
     </li>
   </ul>
 </nav>

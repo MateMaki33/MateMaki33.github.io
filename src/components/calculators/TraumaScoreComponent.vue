@@ -48,6 +48,7 @@ import { computed, ref } from 'vue';
 import CalcShell from '../calc/CalcShell.vue';
 import NumField from '../calc/NumField.vue';
 import ResultPanel from '../calc/ResultPanel.vue';
+import { rtsCodigoFr as codeFr, rtsCodigoGcs as codeGcs, rtsCodigoTas as codeTas } from '../../utils/escalas';
 
 defineProps<{ standalone?: boolean }>();
 
@@ -55,9 +56,6 @@ const gcs = ref<number | null>(null);
 const tas = ref<number | null>(null);
 const fr = ref<number | null>(null);
 
-const codeGcs = (v: number) => (v >= 13 ? 4 : v >= 9 ? 3 : v >= 6 ? 2 : v >= 4 ? 1 : 0);
-const codeTas = (v: number) => (v > 89 ? 4 : v >= 76 ? 3 : v >= 50 ? 2 : v >= 1 ? 1 : 0);
-const codeFr = (v: number) => (v > 29 ? 3 : v >= 10 ? 4 : v >= 6 ? 2 : v >= 1 ? 1 : 0);
 
 const cGcs = computed(() => (gcs.value !== null ? codeGcs(gcs.value) : null));
 const cTas = computed(() => (tas.value !== null ? codeTas(tas.value) : null));
