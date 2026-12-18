@@ -28,12 +28,21 @@ export interface CodigoAlerta {
 
 export type Escala = 'madrid' | 'qsofa' | 'rts' | 'shock';
 
-/** Ítems de exploración del Madrid-DIRECT (1 punto si hay déficit), de ictus.json. */
+/**
+ * Ítems de exploración del Madrid-DIRECT, de ictus.json (Plan de atención al
+ * ictus de la Comunidad de Madrid, anexo III): cada uno vale 0 o 1.
+ */
 export const MADRID_ITEMS = ictusJson.codigo_ictus.evaluacion_inicial.escala_madrid_direct.items.slice(0, 5).map((it, i) => {
   const corto = it.nombre.replace('Sistema motor - ', '');
   const deficit = (it.puntos as { valor: number; descripcion: string }[]).find((p) => p.valor === 1)?.descripcion ?? it.nombre;
   return { value: String(i), label: corto, title: deficit };
 });
+
+/**
+ * «Respuesta a órdenes» y «Reconocimiento déficit» se excluyen entre sí: hay que
+ * obedecer órdenes para contestar a las preguntas de reconocimiento.
+ */
+export const MADRID_EXCLUYENTES: Record<string, string> = { '3': '4', '4': '3' };
 
 // ── Utilidades de selección ──────────────────────────────────────────
 const sinPunto = (s: string) => s.trim().replace(/[.:]+$/, '');

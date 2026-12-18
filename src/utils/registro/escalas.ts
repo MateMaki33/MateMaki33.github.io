@@ -27,18 +27,24 @@ function madrid(esp: Valores, estado: Valores): ResultadoEscala {
   const label = 'Madrid-DIRECT';
   const md = esp.md;
   if (!esMarcas(md)) return { id: 'madrid', label, valor: null, nota: 'Marca los déficits o “Ninguno”', frase: null };
-  const deficits = MADRID_ITEMS.filter((it) => it.value in md);
+  const exploracion = MADRID_ITEMS.filter((it) => it.value in md).length;
   const tas = n(estado.tas);
-  const edad = (estado.edadUnidad ?? 'años') === 'años' ? n(estado.edad) : null;
-  const total = madridDirect(deficits.length, tas, edad);
-  const pens = [
-    madridDirectPenTas(tas) && `−${madridDirectPenTas(tas)} TAS`,
-    madridDirectPenEdad(edad) && `−${madridDirectPenEdad(edad)} edad`,
-  ].filter(Boolean);
+  // Edad en meses o días: menor de 85 años, no penaliza.
+  const enAnios = (estado.edadUnidad ?? 'años') === 'años';
+  const edad = enAnios ? n(estado.edad) : n(estado.edad) === null ? null : 0;
+  // Sin TAS y edad no hay puntuación: las penalizaciones forman parte de la escala.
+  const falta = faltan([['TAS', tas], ['edad', edad]]);
+  if (falta.length) {
+    return { id: 'madrid', label, valor: null, nota: `Exploración ${exploracion} · falta ${falta.join(' y ')} para puntuar`, frase: null };
+  }
+  const penTas = madridDirectPenTas(tas);
+  const penEdad = madridDirectPenEdad(edad);
+  const total = madridDirect(exploracion, tas, edad);
+  const destino = total >= 2 ? 'hospital de guardia para trombectomía' : 'unidad de ictus más cercana';
   return {
     id: 'madrid', label, valor: String(total),
-    nota: [`${deficits.length} déficit${deficits.length === 1 ? '' : 's'}`, ...pens].join(' · '),
-    frase: `Madrid-DIRECT ${total}`,
+    nota: `Exploración ${exploracion} · TAS −${penTas} · edad −${penEdad} → ${destino}`,
+    frase: `Madrid-DIRECT ${total} (exploración ${exploracion}, TAS −${penTas}, edad −${penEdad})`,
   };
 }
 
