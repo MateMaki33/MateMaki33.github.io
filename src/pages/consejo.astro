@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConsejoApp from '../components/consejo/ConsejoApp.vue';
+---
+
+<Layout title="Consejo sanitario">
+  <div class="consejo-page">
+    <ConsejoApp client:load />
+  </div>
+</Layout>
+
+<style>
+  .consejo-page { width: 100%; padding: 0.75rem clamp(0.7rem, 2vw, 1.5rem); }
+</style>

@@ -7,7 +7,7 @@
         v-model="query"
         class="cmd-input"
         type="text"
-        placeholder="Buscar código, calculadora, fármaco…"
+        placeholder="Buscar síntoma, código, fármaco…"
         autocomplete="off"
         spellcheck="false"
         role="combobox"
@@ -52,10 +52,11 @@ import { navigate } from 'astro:transitions/client';
 import codigos from '../data/codigos';
 import { TOOLS } from '../data/tools';
 import { REGISTRO } from '../data/registro/seccion';
+import { CONSEJO, MOTIVOS, SISTEMAS } from '../data/consejo';
 import escalas from '../data/escalas';
 import medicamentos from '../collections/medicamentos_normalizados.json';
 
-type Kind = 'codigo' | 'escala' | 'farmaco' | 'tool';
+type Kind = 'codigo' | 'escala' | 'farmaco' | 'tool' | 'motivo';
 interface Entry {
   kind: Kind;
   tagLabel: string;
@@ -71,6 +72,7 @@ const TAGS: Record<Kind, { label: string; color: string }> = {
   escala:  { label: 'Escala',  color: '#a78bfa' },
   farmaco: { label: 'Fármaco', color: '#34d399' },
   tool:    { label: 'Herramienta', color: '#fbbf24' },
+  motivo:  { label: 'Consejo', color: '#34d399' },
 };
 
 const props = withDefaults(defineProps<{ globalKey?: boolean; autofocus?: boolean }>(), {
@@ -102,6 +104,24 @@ const index: Entry[] = [
     url: REGISTRO.href,
     haystack: norm(`registro ${REGISTRO.titulo} ${REGISTRO.desc} ${REGISTRO.keywords}`),
   },
+  {
+    kind: 'tool' as const,
+    tagLabel: 'Triaje telefónico',
+    color: '#34d399',
+    label: CONSEJO.titulo,
+    sub: CONSEJO.desc,
+    url: CONSEJO.href,
+    haystack: norm(`consejo ${CONSEJO.titulo} ${CONSEJO.keywords}`),
+  },
+  ...MOTIVOS.map((m) => ({
+    kind: 'motivo' as const,
+    tagLabel: 'Consejo',
+    color: SISTEMAS.find((s) => s.id === m.sistema)!.color,
+    label: m.label,
+    sub: m.clave,
+    url: `${CONSEJO.href}#${m.id}`,
+    haystack: norm(`${m.label} ${m.buscar} consejo`),
+  })),
   ...TOOLS.map((t) => ({
     kind: 'tool' as const,
     tagLabel: t.tag,
