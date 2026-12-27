@@ -2,7 +2,7 @@
 
 export type SistemaId =
   | 'neuro' | 'cardio' | 'respiratorio' | 'digestivo' | 'urogenital'
-  | 'musculo' | 'orl' | 'piel' | 'general';
+  | 'musculo' | 'orl' | 'piel' | 'toxicos' | 'psiquiatrico' | 'general';
 
 /** Nombres de las mallas de public/modelos/cuerpo.glb */
 export type Pieza =
@@ -45,18 +45,17 @@ export interface Motivo {
   clave: string;
   foco: Pieza[];
   camara?: Camara;
-  /** Rojo: emergencia, enviar recurso. */
-  emergencia: string[];
-  /** Ámbar: valoración presencial urgente. */
-  presencial: string[];
+  /** Signos de alarma mayores. */
+  rojo: string[];
+  /** Signos de precaución. */
+  amarillo: string[];
   /** Diagnósticos que hay que tener en la cabeza: [qué, pista]. */
   descartar: [string, string][];
   preguntas: string[];
-  /** Perfiles en los que se baja el umbral de derivación. */
+  /** Perfiles con más riesgo de complicarse. */
   riesgo: string[];
   consejo: string[];
   evitar: string[];
   rellamar: string[];
-  enlaces?: { label: string; href: string }[];
   fuentes: string[];
 }

@@ -5,7 +5,7 @@ export const CONSEJO = {
   href: '/consejo',
   label: 'Consejo',
   titulo: 'Consejo sanitario telefónico',
-  desc: 'Alarmas que descartar e indicaciones por motivo de consulta',
+  desc: 'Signos de alarma y consejos por motivo de consulta',
   keywords: 'triaje telefonico consejo signos de alarma motivo consulta urgencias domicilio',
 };
 
@@ -18,5 +18,7 @@ export const SISTEMAS: Sistema[] = [
   { id: 'musculo', label: 'Musculoesquelético', corto: 'Músculo', color: '#e8dcc4', piezas: ['musc_huesos', 'musc_columna'], camara: { y: 0.85, alto: 1.85, giro: -32 }, ancla: [-0.13, 0.5, 0.0], lado: 'izq' },
   { id: 'orl', label: 'Ojos, oído, nariz y boca', corto: 'ORL · Ojos', color: '#f472b6', piezas: ['orl_garganta', 'resp_via'], camara: { y: 1.55, alto: 0.44, giro: 52 }, ancla: [0.01, 1.54, 0.08], lado: 'der' },
   { id: 'piel', label: 'Piel, alergia y heridas', corto: 'Piel', color: '#2dd4bf', piezas: ['piel'], camara: { y: 0.95, alto: 1.7, giro: 34 }, ancla: [0.31, 1.03, -0.04], lado: 'der' },
-  { id: 'general', label: 'Fiebre, metabólico, tóxicos y salud mental', corto: 'General', color: '#93a4f8', piezas: ['neuro_cerebro', 'cardio_corazon', 'dig_pancreas', 'dig_higado', 'uro_rinones', 'cardio_arterias'], camara: { y: 0.87, alto: 1.95, giro: 14 }, ancla: [0.14, 0.42, 0.0], lado: 'der' },
+  { id: 'toxicos', label: 'Tóxicos y exposición a agentes', corto: 'Tóxicos', color: '#a3e635', piezas: ['dig_estomago', 'dig_higado', 'uro_rinones', 'resp_via', 'resp_pulmones'], camara: { y: 1.24, alto: 0.8, giro: 20 }, ancla: [-0.06, 1.15, 0.05], lado: 'izq' },
+  { id: 'psiquiatrico', label: 'Salud mental', corto: 'Psiquiátrico', color: '#e879f9', piezas: ['neuro_cerebro'], camara: { y: 1.55, alto: 0.5, giro: 30 }, ancla: [0.04, 1.66, 0.02], lado: 'der' },
+  { id: 'general', label: 'Malestar general, fiebre y azúcar', corto: 'General', color: '#93c5fd', piezas: ['neuro_cerebro', 'cardio_corazon', 'dig_pancreas', 'dig_higado', 'uro_rinones', 'cardio_arterias'], camara: { y: 0.87, alto: 1.95, giro: 14 }, ancla: [0.14, 0.42, 0.0], lado: 'der' },
 ];

@@ -55,7 +55,7 @@
           </div>
 
           <!-- Ficha -->
-          <FichaMotivo v-else-if="motivo" ref="ficha" :key="motivo.id" :motivo="motivo" :color="colorDe(motivo)" />
+          <FichaMotivo v-else-if="motivo" ref="ficha" :key="motivo.id" :motivo="motivo" />
 
           <!-- Un sistema -->
           <div v-else-if="sistema" :key="sistema.id" :style="{ '--c': sistema.color }">
@@ -124,7 +124,7 @@ function irSistema(id: SistemaId) { ir(id); }
 watch(hash, async () => {
   await nextTick();
   cuerpo.value?.scrollTo({ top: 0 });
-  // En móvil la página entera se desplaza: volver arriba para ver el modelo y las alarmas
+  // En móvil la página entera se desplaza: volver arriba
   if (matchMedia('(max-width: 999px)').matches) scrollTo({ top: 0, behavior: 'instant' });
   if (motivo.value) setTimeout(() => ficha.value?.enfocar(), 260);
 });
