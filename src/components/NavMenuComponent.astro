@@ -3,11 +3,11 @@ import codigos from '../data/codigos';
 import escalas, { GRUPOS } from '../data/escalas';
 import { TOOLS } from '../data/tools';
 import { REGISTRO } from '../data/registro/seccion';
-import { CONSEJO } from '../data/consejo/sistemas';
+import { TRICONSEJOS } from '../data/triconsejos';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
-const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/escalas') ? 'escalas' : isActive(REGISTRO.href) ? 'registro' : isActive(CONSEJO.href) ? 'consejo' : TOOLS.some((t) => isActive(t.href)) ? 'tools' : '';
+const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/escalas') ? 'escalas' : isActive(REGISTRO.href) ? 'registro' : TOOLS.some((t) => isActive(t.href)) ? 'tools' : '';
 ---
 
 <style>
@@ -550,8 +550,8 @@ const section = path.startsWith('/codigos') ? 'codigos' : path.startsWith('/esca
     </li>
 
     <li>
-      <a href={CONSEJO.href} class="nav-btn" class:list={[{ current: section === 'consejo' }]} aria-current={section === 'consejo' ? 'page' : undefined}>
-        {CONSEJO.label}
+      <a href={TRICONSEJOS.href} class="nav-btn" target="_blank" rel="noopener">
+        {TRICONSEJOS.label} ↗
       </a>
     </li>
 

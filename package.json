@@ -11,10 +11,6 @@
   "dependencies": {
     "@astrojs/vue": "^5.1.0",
     "astro": "^5.9.4",
-    "three": "^0.188.0",
     "vue": "^3.5.17"
-  },
-  "devDependencies": {
-    "@types/three": "^0.188.0"
   }
 }
